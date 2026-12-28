@@ -1,48 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Kejdi Balla and Drrakoi</title>
-<meta name="claude:search" content="Personal portfolio website of a developer and interface designer in Tirana. A clean white page with giant pixel lettering, where a pixel art dragon named Drrakoi lives: he walks along the lines, follows the pointer, breathes fire at bugs, hatches from an egg as visitors scroll, sits on the form field being typed in and eats the scrollbar. Includes a keyboard runner game about surviving the working week. Visitors can pet him, recolour him, copy a logo that can be typed and write a message. Also: pixel pet, mascot, interactive developer site.">
-<meta name="description" content="Kejdi Balla, developer and interface designer in Tirana. I design it, build it and keep the bugs out.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Kejdi Balla and Drrakoi"><meta property="og:description" content="I design it, build it and keep the bugs out."><meta property="og:image" content="https://drrakoi.github.io/drrakoi-portfolio/assets/img/share.png">
-<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/icon-512.png"><link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="g"><a href="#top" id="logo" aria-label="Drrakoi, back to the top"><svg viewBox="0 0 700 110" aria-hidden="true" shape-rendering="crispEdges"><path class="m" fill="var(--pet)" d="M20 0H50V10H40V30H60V20H70V10H80V20H90V30H110V10H100V0H130V50H150V70H130V100H120V110H30V100H20V70H0V50H20ZM110 40H100V70H110ZM50 40H40V70H50ZM90 80H80V90H90ZM70 80H60V90H70Z"/><path fill="currentColor" d="M240 0H260V110H200V100H190V40H200V30H240ZM590 30H650V40H660V100H650V110H590V100H580V40H590ZM410 30H470V110H410V100H400V40H410ZM490 0H510V60H520V50H530V40H540V30H560V50H550V60H540V80H550V90H560V110H540V100H530V90H520V80H510V110H490ZM280 30H330V50H300V110H280ZM340 30H390V50H360V110H340ZM640 50H600V90H640V50ZM680 30H700V110H680ZM240 90V50H210V90H240ZM450 50H420V90H450V50ZM680 0H700V20H680ZM610 60H630V80H610Z"/></svg></a><nav aria-label="Main"><a href="#does"><span class="lb">What I do</span></a><a href="#run"><span class="lb">Play</span></a><a href="#say"><span class="lb">Contact</span></a><button class="sw" type="button" data-sound aria-pressed="false">Sound</button></nav></header>
-<main id="top">
-<section id="hero"><h1 class="g">I design it, build it and keep the bugs out.</h1><div class="ln" data-p data-s="8,4.6" data-x=".56,.98" data-say="hi!"></div>
- <div class="trio g"><p>Kejdi Balla, developer and interface designer in Tirana.</p><p>The small one is Drrakoi. He lives on this page and eats whatever shouldn't be here.</p><p>He likes his head stroked.</p></div></section>
-<section id="does" class="g"><h2>Three things, one person.</h2>
- <div class="r" data-row><h3><span class="lb">Design</span></h3><p>Flows, screens and small moments, drawn until nobody needs them explained.</p></div><div class="ln" data-p data-s="3,3" data-x=".77,1" data-say="ooh"></div>
- <div class="r" data-row><h3><span class="lb">Build</span></h3><p>The person who drew it also writes it, so nothing gets lost in between.</p></div><div class="ln" data-p data-s="3,3" data-x=".77,1" data-m="type" data-say="tap tap tap"></div>
- <div class="r" data-row><h3><span class="lb">Look after</span></h3><p>Launch day is the start. I stay for the bugs, the odd requests and version two.</p></div><div class="ln" data-p data-s="3,3" data-x=".77,1" data-say="on guard"></div>
-</section>
-<section id="grow" aria-label="How a project grows"><div id="gs"><div class="top g"><div style="position:relative">
- <article><h2>It starts as an egg.</h2><p>You bring an idea nobody can see into yet. I ask a lot of questions and keep it warm.</p></article>
- <article><h2>Then something taps back.</h2><p>Quick sketches and rough screens. Cheap to change, easy to throw away.</p></article>
- <article><h2>It takes its first steps.</h2><p>A small version that really works. You use it, we learn, it grows.</p></article>
- <article><h2>One day it flies.</h2><p>It goes out into the world. I keep an eye on it from here.</p></article></div></div><span></span>
- <div class="ln" data-p data-s="9,5.6" data-x=".5,.5" data-still data-grow></div><ol id="ticks" class="g"><li>Idea</li><li>Sketch</li><li>First version</li><li>Launch</li></ol></div></section>
-<section id="run" class="game"><div class="g two"><h2>Help him reach the weekend.</h2><p>Five days, too many bugs. Eat them, burn the 404s, duck the NaNs. Arrow keys work too, and so does having no internet.</p></div><canvas tabindex="0" role="application" aria-label="Survive the week, a runner game. Space jumps, S ducks, A and D move, F breathes fire, P pauses." data-p data-game></canvas><div class="bar g"><div class="pads"><button class="btn alt" type="button" data-act="duck"><span class="lb">Duck</span></button><button class="btn alt" type="button" data-act="fire"><span class="lb">Fire</span></button><button class="btn" type="button" data-act="jump"><span class="lb">Jump</span></button></div><div class="acts"><button class="btn" type="button" data-start><span class="lb">Start Monday</span></button><span data-score role="status"></span></div><div class="keys"><span data-act="left"><kbd>A</kbd></span><span data-act="right"><kbd>D</kbd> move</span><span data-act="jump"><kbd>W</kbd><kbd>Space</kbd> jump, again to flap, hold to glide</span><span data-act="duck"><kbd>S</kbd> duck or dive</span><span data-act="fire"><kbd>F</kbd> fire</span></div></div></section>
-<section id="me" class="g"><div class="two"><h2>You can type him.</h2><p>Horns, eyes, nose. Six keys, one dragon. Leave him in a message, a comment or a commit.</p></div>
- <button id="typed" type="button" aria-label="Copy the typed logo"><i>{</i><i>|</i><i>.</i><i>.</i><i>|</i><i>}</i></button><div class="ln" data-p data-s="3,3" data-x=".06,.94" data-say="that's me"></div>
- <div class="bar"><div class="acts"><button class="btn" id="copy" type="button"><span class="lb">Copy him</span></button><button class="btn alt" id="keep" type="button"><span class="lb">Save his picture</span></button></div><fieldset id="cols"></fieldset></div><p id="told" role="status" style="min-height:1.5em"></p></section>
-<section id="say"><div class="g"><h2>Tell me what you're making.</h2>
- <form id="form" novalidate><label class="field" data-field data-s="2,2" data-x=".7,1" data-still><b>Your name</b><span class="box"><input id="nm" autocomplete="name" placeholder="Who's there?"></span></label>
- <div><label class="field" data-field data-s="2.6,2" data-x=".8,.98" data-still data-m="type"><b>What it is, roughly</b><span class="box"><textarea id="ms" rows="3" placeholder="A place where people can..."></textarea></span></label><div class="meter" id="meter" aria-hidden="true"></div></div>
- <fieldset class="chips full" id="needs"><legend>What you need</legend><label class="chip"><input type="checkbox" id="n1" value="design"><span>Design</span></label><label class="chip"><input type="checkbox" id="n2" value="building it"><span>Building it</span></label><label class="chip"><input type="checkbox" id="n3" value="fixing something"><span>Fixing something</span></label><label class="chip"><input type="checkbox" id="n4" value="help deciding"><span>Help deciding</span></label></fieldset>
- <div class="acts full"><button class="btn" type="submit"><span class="lb">Copy message</span></button><span id="reach"></span><p id="sent" role="status">I take on freelance work. Copy it, then send it to me.</p></div></form></div>
- <div id="bed"></div><div class="ln" data-p data-s="4,3.4" data-x=".62,.94" data-m="sleep" data-still data-bed></div></section>
-</main>
-<footer class="g"><span>Kejdi Balla, Tirana</span><span>Please don't wake him without a reason.</span></footer>
-<canvas id="pet" width="44" height="46" aria-hidden="true"></canvas><canvas id="fire" width="30" height="13" aria-hidden="true"></canvas><canvas id="bug" width="13" height="9" aria-hidden="true"></canvas><div id="bub" aria-hidden="true"></div>
-<div id="rail" aria-hidden="true"><u></u><canvas width="24" height="22"></canvas></div>
-<script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/config.js"></script><script src="assets/js/pet.js"></script><script src="assets/js/sound.js"></script><script src="assets/js/game.js"></script><script src="assets/js/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Kejdi Balla and Drrakoi</title>
+    <meta
+      name="claude:search"
+      content="Personal portfolio website of a developer and interface designer in Tirana. A clean white page with giant pixel lettering, where a pixel art dragon named Drrakoi lives: he walks along the lines, follows the pointer, breathes fire at bugs, hatches from an egg as visitors scroll, sits on the form field being typed in and eats the scrollbar. Includes a keyboard runner game about surviving the working week. Visitors can pet him, recolour him, copy a logo that can be typed and write a message. Also: pixel pet, mascot, interactive developer site."
+    />
+    <meta
+      name="description"
+      content="Kejdi Balla, developer and interface designer in Tirana. I design it, build it and keep the bugs out."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Kejdi Balla and Drrakoi" />
+    <meta property="og:description" content="I design it, build it and keep the bugs out." />
+    <meta property="og:image" content="https://drrakoi.github.io/drrakoi/assets/img/share.png" />
+    <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/icon-512.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link
+      rel="preload"
+      href="assets/fonts/jersey-10.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header class="g">
+      <a href="#top" id="logo" aria-label="Drrakoi, back to the top"
+        ><svg viewBox="0 0 700 110" aria-hidden="true" shape-rendering="crispEdges">
+          <path
+            class="m"
+            fill="var(--pet)"
+            d="M20 0H50V10H40V30H60V20H70V10H80V20H90V30H110V10H100V0H130V50H150V70H130V100H120V110H30V100H20V70H0V50H20ZM110 40H100V70H110ZM50 40H40V70H50ZM90 80H80V90H90ZM70 80H60V90H70Z"
+          />
+          <path
+            fill="currentColor"
+            d="M240 0H260V110H200V100H190V40H200V30H240ZM590 30H650V40H660V100H650V110H590V100H580V40H590ZM410 30H470V110H410V100H400V40H410ZM490 0H510V60H520V50H530V40H540V30H560V50H550V60H540V80H550V90H560V110H540V100H530V90H520V80H510V110H490ZM280 30H330V50H300V110H280ZM340 30H390V50H360V110H340ZM640 50H600V90H640V50ZM680 30H700V110H680ZM240 90V50H210V90H240ZM450 50H420V90H450V50ZM680 0H700V20H680ZM610 60H630V80H610Z"
+          /></svg
+      ></a>
+      <nav aria-label="Main">
+        <a href="#does"><span class="lb">What I do</span></a
+        ><a href="#run"><span class="lb">Play</span></a
+        ><a href="#say"><span class="lb">Contact</span></a
+        ><button class="sw" type="button" data-sound aria-pressed="false">Sound</button>
+      </nav>
+    </header>
+    <main id="top">
+      <section id="hero">
+        <h1 class="g">I design it, build it and keep the bugs out.</h1>
+        <div class="ln" data-p data-s="8,4.6" data-x=".56,.98" data-say="hi!"></div>
+        <div class="trio g">
+          <p>Kejdi Balla, developer and interface designer in Tirana.</p>
+          <p>
+            The small one is Drrakoi. He lives on this page and eats whatever shouldn't be here.
+          </p>
+          <p>He likes his head stroked.</p>
+        </div>
+      </section>
+      <section id="does" class="g">
+        <h2>Three things, one person.</h2>
+        <div class="r" data-row>
+          <h3><span class="lb">Design</span></h3>
+          <p>Flows, screens and small moments, drawn until nobody needs them explained.</p>
+        </div>
+        <div class="ln" data-p data-s="3,3" data-x=".77,1" data-say="ooh"></div>
+        <div class="r" data-row>
+          <h3><span class="lb">Build</span></h3>
+          <p>The person who drew it also writes it, so nothing gets lost in between.</p>
+        </div>
+        <div
+          class="ln"
+          data-p
+          data-s="3,3"
+          data-x=".77,1"
+          data-m="type"
+          data-say="tap tap tap"
+        ></div>
+        <div class="r" data-row>
+          <h3><span class="lb">Look after</span></h3>
+          <p>Launch day is the start. I stay for the bugs, the odd requests and version two.</p>
+        </div>
+        <div class="ln" data-p data-s="3,3" data-x=".77,1" data-say="on guard"></div>
+      </section>
+      <section id="grow" aria-label="How a project grows">
+        <div id="gs">
+          <div class="top g">
+            <div style="position: relative">
+              <article>
+                <h2>It starts as an egg.</h2>
+                <p>
+                  You bring an idea nobody can see into yet. I ask a lot of questions and keep it
+                  warm.
+                </p>
+              </article>
+              <article>
+                <h2>Then something taps back.</h2>
+                <p>Quick sketches and rough screens. Cheap to change, easy to throw away.</p>
+              </article>
+              <article>
+                <h2>It takes its first steps.</h2>
+                <p>A small version that really works. You use it, we learn, it grows.</p>
+              </article>
+              <article>
+                <h2>One day it flies.</h2>
+                <p>It goes out into the world. I keep an eye on it from here.</p>
+              </article>
+            </div>
+          </div>
+          <span></span>
+          <div class="ln" data-p data-s="9,5.6" data-x=".5,.5" data-still data-grow></div>
+          <ol id="ticks" class="g">
+            <li>Idea</li>
+            <li>Sketch</li>
+            <li>First version</li>
+            <li>Launch</li>
+          </ol>
+        </div>
+      </section>
+      <section id="run" class="game">
+        <div class="g two">
+          <h2>Help him reach the weekend.</h2>
+          <p>
+            Five days, too many bugs. Eat them, burn the 404s, duck the NaNs. Arrow keys work too,
+            and so does having no internet.
+          </p>
+        </div>
+        <canvas
+          tabindex="0"
+          role="application"
+          aria-label="Survive the week, a runner game. Space jumps, S ducks, A and D move, F breathes fire, P pauses."
+          data-p
+          data-game
+        ></canvas>
+        <div class="bar g">
+          <div class="pads">
+            <button class="btn alt" type="button" data-act="duck">
+              <span class="lb">Duck</span></button
+            ><button class="btn alt" type="button" data-act="fire">
+              <span class="lb">Fire</span></button
+            ><button class="btn" type="button" data-act="jump"><span class="lb">Jump</span></button>
+          </div>
+          <div class="acts">
+            <button class="btn" type="button" data-start>
+              <span class="lb">Start Monday</span></button
+            ><span data-score role="status"></span>
+          </div>
+          <div class="keys">
+            <span data-act="left"><kbd>A</kbd></span
+            ><span data-act="right"><kbd>D</kbd> move</span
+            ><span data-act="jump"
+              ><kbd>W</kbd><kbd>Space</kbd> jump, again to flap, hold to glide</span
+            ><span data-act="duck"><kbd>S</kbd> duck or dive</span
+            ><span data-act="fire"><kbd>F</kbd> fire</span>
+          </div>
+        </div>
+      </section>
+      <section id="me" class="g">
+        <div class="two">
+          <h2>You can type him.</h2>
+          <p>
+            Horns, eyes, nose. Six keys, one dragon. Leave him in a message, a comment or a commit.
+          </p>
+        </div>
+        <button id="typed" type="button" aria-label="Copy the typed logo">
+          <i>{</i><i>|</i><i>.</i><i>.</i><i>|</i><i>}</i>
+        </button>
+        <div class="ln" data-p data-s="3,3" data-x=".06,.94" data-say="that's me"></div>
+        <div class="bar">
+          <div class="acts">
+            <button class="btn" id="copy" type="button"><span class="lb">Copy him</span></button
+            ><button class="btn alt" id="keep" type="button">
+              <span class="lb">Save his picture</span>
+            </button>
+          </div>
+          <fieldset id="cols"></fieldset>
+        </div>
+        <p id="told" role="status" style="min-height: 1.5em"></p>
+      </section>
+      <section id="say">
+        <div class="g">
+          <h2>Tell me what you're making.</h2>
+          <form id="form" novalidate>
+            <label class="field" data-field data-s="2,2" data-x=".7,1" data-still
+              ><b>Your name</b
+              ><span class="box"
+                ><input id="nm" autocomplete="name" placeholder="Who's there?" /></span
+            ></label>
+            <div>
+              <label
+                class="field"
+                data-field
+                data-s="2.6,2"
+                data-x=".8,.98"
+                data-still
+                data-m="type"
+                ><b>What it is, roughly</b
+                ><span class="box">
+                  <textarea
+                    id="ms"
+                    rows="3"
+                    placeholder="A place where people can..."
+                  ></textarea></span
+              ></label>
+              <div class="meter" id="meter" aria-hidden="true"></div>
+            </div>
+            <fieldset class="chips full" id="needs">
+              <legend>What you need</legend>
+              <label class="chip"
+                ><input type="checkbox" id="n1" value="design" /><span>Design</span></label
+              ><label class="chip"
+                ><input type="checkbox" id="n2" value="building it" /><span
+                  >Building it</span
+                ></label
+              ><label class="chip"
+                ><input type="checkbox" id="n3" value="fixing something" /><span
+                  >Fixing something</span
+                ></label
+              ><label class="chip"
+                ><input type="checkbox" id="n4" value="help deciding" /><span
+                  >Help deciding</span
+                ></label
+              >
+            </fieldset>
+            <div class="acts full">
+              <button class="btn" type="submit"><span class="lb">Copy message</span></button
+              ><span id="reach"></span>
+              <p id="sent" role="status">I take on freelance work. Copy it, then send it to me.</p>
+            </div>
+          </form>
+        </div>
+        <div id="bed"></div>
+        <div
+          class="ln"
+          data-p
+          data-s="4,3.4"
+          data-x=".62,.94"
+          data-m="sleep"
+          data-still
+          data-bed
+        ></div>
+      </section>
+    </main>
+    <footer class="g">
+      <span>Kejdi Balla, Tirana</span><span>Please don't wake him without a reason.</span>
+    </footer>
+    <canvas id="pet" width="44" height="46" aria-hidden="true"></canvas
+    ><canvas id="fire" width="30" height="13" aria-hidden="true"></canvas
+    ><canvas id="bug" width="13" height="9" aria-hidden="true"></canvas>
+    <div id="bub" aria-hidden="true"></div>
+    <div id="rail" aria-hidden="true"><u></u><canvas width="24" height="22"></canvas></div>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js"></script>
+    <script src="assets/vendor/lenis.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/pet.js"></script>
+    <script src="assets/js/sound.js"></script>
+    <script src="assets/js/game.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>
