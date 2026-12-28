@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Share picture, 1200 x 630</title>
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <style>
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body > * {
+        position: absolute;
+      }
+      canvas {
+        image-rendering: pixelated;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="land" width="240" height="68" style="left: 0; bottom: 6px; width: 1200px"></canvas>
+    <div style="left: 0; right: 0; bottom: 0; height: 6px; background: var(--ink)"></div>
+    <img src="../assets/img/logo.svg" alt="" style="left: 64px; top: 54px; height: 44px" />
+    <p style="left: 64px; top: 128px; max-width: none; font-size: 30px; font-weight: 600">
+      Kejdi Balla <span style="color: var(--pet)">/</span> Designer &amp; developer in Tirana
+    </p>
+    <h1 style="left: 60px; top: 190px; font-size: 120px; white-space: nowrap">
+      I design it.<br />I build it.<br /><span style="color: var(--pet)">He eats bugs.</span>
+    </h1>
+    <canvas
+      id="him"
+      width="44"
+      height="46"
+      style="right: 40px; bottom: 6px; width: 440px"
+    ></canvas>
+    <script type="module">
+      import { drawPet } from '../assets/js/pet/sprites.js';
+      import { landscape } from '../assets/js/shared/landscape.js';
+      landscape(document.querySelector('#land').getContext('2d'), 240, 68, 0, 0, false);
+      drawPet(document.querySelector('#him').getContext('2d'), { t: 1.1, look: -1 });
+    </script>
+  </body>
+</html>

@@ -9,15 +9,37 @@
   font-weight: 300 800;
   font-display: swap;
 }
-/* White page, one ink, square corners cut like pixels. The colour belongs to the pet, and --pet follows his. */
+/* One ink, square corners cut like pixels. The colour belongs to the pet, and --pet follows his.
+   --deep and --bright are his colour made readable: at least 4.5:1 on every light or dark surface here. */
 :root {
   color-scheme: light;
+  --deep: #6532e7;
+  --bright: #a788f7;
+  --paper: #ffffff;
+  --sheet: #ffffff;
   --ink: #160638;
+  /* his colour as text, as a fill under white text, and in the logo */
+  --tint: var(--deep);
+  --fill: var(--deep);
+  --mark: var(--pet);
+  /* buttons, labels and speech bubbles */
+  --solid: #160638;
+  --on-solid: #ffffff;
+  --solid-hover: var(--deep);
+  --under: #000000e6;
+  /* always dark, in both themes */
+  --night: #160638;
+  --dark: #160638;
+  --yellow: #ffe169;
+  --track: #e6dff6;
+  --dash: #75698f;
+  --bad: #c40f35;
   --pet: #6a35f2;
   --hot: #ff6a1a;
+  --crest: #ff6a1a;
   --lilac: #ddd2ff;
   --pale: #f1ecff;
-  --soft: #665b7d;
+  --soft: #584d70;
   --gut: clamp(18px, 3.4vw, 56px);
   --n: 5px;
   --cut: polygon(
@@ -43,6 +65,25 @@
       10 0,
     pointer;
 }
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #190d36;
+  --sheet: #211344;
+  --ink: #f4efff;
+  --tint: var(--bright);
+  --mark: var(--bright);
+  --solid: #f4efff;
+  --on-solid: #160638;
+  --solid-hover: var(--bright);
+  --under: #8573b8;
+  --night: #0e0522;
+  --lilac: #30205f;
+  --pale: #271850;
+  --soft: #b9add6;
+  --track: #43317a;
+  --dash: #9385b8;
+  --bad: #ff7a8f;
+}
 * {
   box-sizing: border-box;
   min-width: 0;
@@ -52,7 +93,7 @@
 }
 html {
   cursor: var(--arrow);
-  scrollbar-color: var(--pet) var(--pale);
+  scrollbar-color: var(--tint) var(--pale);
   -webkit-text-size-adjust: 100%;
 }
 html.lenis,
@@ -60,12 +101,12 @@ html.lenis body {
   height: auto;
 }
 ::selection {
-  background: var(--pet);
+  background: var(--fill);
   color: #fff;
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   font:
     18px/1.45 'Host Grotesk',
@@ -111,7 +152,7 @@ label {
   -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
-  outline: 4px solid var(--pet);
+  outline: 4px solid var(--tint);
   outline-offset: 4px;
 }
 .ln {
@@ -147,8 +188,8 @@ label {
   left: 8px;
   z-index: 100;
   padding: 12px;
-  background: var(--ink);
-  color: white;
+  background: var(--solid);
+  color: var(--on-solid);
   transform: translateY(-150%);
 }
 .skip-link:focus {

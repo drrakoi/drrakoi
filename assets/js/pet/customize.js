@@ -74,12 +74,12 @@ export function mountCustomization(pet) {
     // the paperwork
     const name = owner.value.trim();
     [
-      ['Now lives with', name || 'Your name here', name ? P.v : '#a79dba'],
+      ['Now lives with', name || 'Your name here', name ? P.T : '#75698f'],
       ['Breed', `${COLOURS[chosen][0]} bolla`, ink],
       ['Nature', NATURE[chosen], ink]
     ].forEach(([label, value, colour], i) => {
       const y = 200 + i * 118;
-      text(label, 550, y, 22, '#665b7d', small);
+      text(label, 550, y, 22, '#584d70', small);
       text(value, 550, y + 56, 64, colour, undefined, 570);
       x.fillStyle = '#ddd2ff';
       x.fillRect(550, y + 72, 570, 4);
@@ -88,7 +88,7 @@ export function mountCustomization(pet) {
     text(licence(), 550, 604, 52, ink);
     text('Adopted', 850, 554, 22, '#665b7d', small);
     text(today, 850, 604, 52, ink);
-    text('{|..|}', 80, 716, 92, P.v);
+    text('{|..|}', 80, 716, 92, P.T);
     text('His signature. He did it himself.', 80, 750, 20, '#665b7d', small);
     // rubber stamp
     x.save();
@@ -126,6 +126,9 @@ export function mountCustomization(pet) {
     chosen = i;
     pet.palette = { ...PAL, ...COLOURS[i][1] };
     root.style.setProperty('--pet', pet.palette.v);
+    root.style.setProperty('--crest', pet.palette.o);
+    root.style.setProperty('--deep', pet.palette.T);
+    root.style.setProperty('--bright', pet.palette.B);
     dispatchEvent(new Event('drrakoi:colour'));
     eggs();
     paint();

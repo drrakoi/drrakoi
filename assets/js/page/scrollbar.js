@@ -1,6 +1,7 @@
 import { $, $$, clamp, reducedMotion } from '../shared/dom.js';
 import { FW, FH, drawFace, drawSerpent, drawEmber, drawBug } from '../pet/sprites.js';
 import { SND } from '../sound.js';
+import { bugLines, isNight } from '../shared/theme.js';
 /* The scrollbar is him. His tail stays at the top, his head is where you are, and he grows in between.
    A bug waits at every section; he eats it when he gets there. */
 const U = 2,
@@ -54,7 +55,7 @@ export function mountScrollbar(pet, lenis) {
     c.clearRect(0, 0, WIDE, h);
     for (const s of stops) {
       const y = Math.round(place(s.k));
-      if (!s.eaten) drawBug(c, calm ? 0 : t, x - 6, y - 4);
+      if (!s.eaten) drawBug(c, calm ? 0 : t, x - 6, y - 4, undefined, false, bugLines());
       else if (t - s.gone < 0.35) {
         c.fillStyle = '#ffb01f';
         for (let i = 0; i < 5; i++)
@@ -141,7 +142,7 @@ export function mountScrollbar(pet, lenis) {
     }
     started = true;
     // Thirty pictures a second is plenty, and when nothing moves for a calm visitor, none.
-    const look = `${y}|${pet.palette.v}|${munch > 0}|${pet.state.blink}`;
+    const look = `${y}|${pet.palette.v}|${munch > 0}|${pet.state.blink}|${isNight()}`;
     if (t - drawn < 0.03 || (calm && look === was && drawn >= 0)) return;
     was = look;
     drawn = t;

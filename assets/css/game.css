@@ -13,7 +13,7 @@
 }
 .game canvas:focus-visible {
   outline: 0;
-  border-color: var(--pet);
+  border-color: var(--tint);
 }
 .bar {
   display: flex;
@@ -59,15 +59,18 @@ kbd::after {
 }
 kbd::after {
   inset: 3px 3px 8px;
-  background: #fff;
+  background: var(--sheet);
   z-index: -1;
 }
 .down kbd,
 kbd.down {
   transform: translateY(4px);
 }
+.down kbd {
+  color: var(--dark);
+}
 .down kbd::after {
-  background: #ffe169;
+  background: var(--yellow);
 }
 .pads {
   display: none;
@@ -152,7 +155,7 @@ kbd.down {
   display: flex;
   gap: 22px;
   align-items: center;
-  background: var(--ink);
+  background: var(--night);
   color: white;
   padding-block: 12px;
   margin-top: 30px;
@@ -188,8 +191,8 @@ kbd.down {
   clip-path: var(--cut);
 }
 .modes :checked + span {
-  background: #ffe169;
-  color: var(--ink);
+  background: var(--yellow);
+  color: var(--dark);
 }
 .modes :focus-visible + span,
 .modes label:hover span {

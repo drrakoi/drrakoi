@@ -7,6 +7,7 @@ const strip = source => source.replace(/^import [\s\S]*?;\n/gm, '').replace(/^ex
 const fonts = {};
 for (const font of ['host-grotesk', 'jersey-10'])
   fonts[font] = (await readFile(path.join(root, `assets/fonts/${font}.woff2`))).toString('base64');
+const icon = (await readFile(path.join(root, 'assets/img/icon-64.png'))).toString('base64');
 // Explicit dependency order keeps these documents self-contained at any URL.
 const PAGES = {
   '404.html': {
@@ -14,18 +15,21 @@ const PAGES = {
     modules: [
       'shared/dom',
       'shared/storage',
+      'shared/theme',
       'pet/sprites',
       'sound',
       'fling/levels',
       'fling/engine',
       'fling/mount'
     ],
-    start: 'mountFling(document.querySelector(".fling"));'
+    start: 'mountTheme();\nmountFling(document.querySelector(".fling"));'
   },
   'offline.html': {
     css: 'game',
     modules: [
       'shared/landscape',
+      'shared/storage',
+      'shared/theme',
       'pet/sprites',
       'sound',
       'game/renderer',
@@ -34,7 +38,7 @@ const PAGES = {
       'game/mount'
     ],
     start:
-      'mountGame(document.querySelector(".game"), { full: true });\nconst back = document.querySelector("#back");\nback.hidden = !navigator.onLine;\naddEventListener("online", () => { back.hidden = false; });'
+      'mountTheme();\nmountGame(document.querySelector(".game"), { full: true });\nconst back = document.querySelector("#back");\nback.hidden = !navigator.onLine;\naddEventListener("online", () => { back.hidden = false; });'
   }
 };
 for (const [file, page] of Object.entries(PAGES)) {
@@ -46,6 +50,7 @@ for (const [file, page] of Object.entries(PAGES)) {
   const js = [...sources.map(strip), page.start].join('\n');
   const result = (await read(`templates/${file}`))
     .replace('{{CSS}}', () => css)
+    .replace('{{ICON}}', () => `data:image/png;base64,${icon}`)
     .replace('/* INLINE_SCRIPT */', () => js);
   await writeFile(
     path.join(root, file),

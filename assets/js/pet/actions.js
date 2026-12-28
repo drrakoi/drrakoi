@@ -8,7 +8,7 @@ export function mountPetActions(pet) {
   const reactions = {
     feed: { mood: 'eat', words: 'crunch. excellent bug.', sound: () => SND.eat() },
     fly: { mood: 'fly', words: 'watch these wings!', sound: () => SND.flap() },
-    roar: { mood: 'fire', words: 'tiny dragon. actual fire.', sound: () => SND.fire() },
+    roar: { mood: 'fire', words: 'tiny dragon. actual fire.', sound: () => SND.roar() },
     pet: { mood: 'pet', words: 'you. i like you.', sound: () => SND.purr() }
   };
   const update = () => {

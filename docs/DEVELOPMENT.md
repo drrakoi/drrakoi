@@ -18,9 +18,12 @@ npm run build
 - `assets/js/fling/`: Fling him home, the slingshot game on the 404 page.
 - `assets/js/choir/`: the singing dragons.
 - `assets/js/page/`: contact form, page motion, the long scrollbar and the ride back up.
+- `assets/js/shared/theme.js`: light and dark. Colours are tokens at the top of `assets/css/base.css`; use `--tint` for text in the dragon's colour and `--fill` under white text, never `--pet`.
 - `assets/js/shared/`: DOM helpers and optional local storage.
 - `assets/css/`: original design tokens and separate component, section, pet, game and choir styles.
 - `templates/`: editable source for standalone fallback pages.
+- `scripts/build-logo.mjs`: draws every logo and icon file from one pixel grid. `npm run brand` runs it and the banner script. The header in `index.html` and `templates/` holds a copy of the paths.
+- `templates/share.html`: the picture for shared links. Serve the site, open it at 1200 x 630 and save a screenshot as `assets/img/share.png`.
 - `scripts/build-banner.mjs`: draws `assets/img/banner.svg`, the animated picture in the README.
 - `tests/`: dependency-free tests. They also play every page of the slingshot game to prove it can be finished.
 

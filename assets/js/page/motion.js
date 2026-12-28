@@ -40,23 +40,10 @@ export function mountMotion(pet) {
     const i = e.target.closest?.('.w i');
     if (i && !i.classList.contains('hop')) {
       i.classList.add('hop');
-      SND.tick();
       setTimeout(() => i.classList.remove('hop'), 420);
     }
   };
   addEventListener('pointerover', hop, { passive: true });
-  addEventListener(
-    'pointerover',
-    e => {
-      if (
-        e.pointerType === 'mouse' &&
-        e.target.closest?.('.btn,.chip,.link') &&
-        !e.target.closest('.btn,.chip,.link').contains(e.relatedTarget)
-      )
-        SND.tick();
-    },
-    { passive: true }
-  );
   addEventListener('pointerdown', e => e.target.closest?.('.btn,.chip') && SND.press(), {
     passive: true
   });
@@ -112,10 +99,17 @@ export function mountMotion(pet) {
         ease: 'steps(4)',
         clearProps: 'transform,opacity'
       };
+    // Only the first headline arrives letter by letter; the rest come in word by word.
     gsap.from(set($('h1')), from);
     for (const h of $$('h2'))
       if (!h.closest('#gs'))
-        gsap.from(set(h), { ...from, scrollTrigger: { trigger: h, start: 'top 88%' } });
+        gsap.from(h.querySelectorAll('.w'), {
+          ...from,
+          yPercent: 30,
+          duration: 0.2,
+          stagger: 0.03,
+          scrollTrigger: { trigger: h, start: 'top 92%' }
+        });
     for (const l of $$('.ln'))
       if (!l.closest('#gs'))
         gsap.from(l, {
@@ -180,6 +174,7 @@ export function mountMotion(pet) {
 }
 
 import { landscape } from '../shared/landscape.js';
+import { isNight } from '../shared/theme.js';
 export function mountScenery(pet, lenis) {
   const hero = $('#hero'),
     strip = $('.trio');
@@ -188,12 +183,13 @@ export function mountScenery(pet, lenis) {
     for (const canvas of $$('.horizon')) {
       canvas.width = Math.round(canvas.clientWidth / Math.max(3, canvas.clientHeight / 68));
       canvas.height = 68;
-      landscape(canvas.getContext('2d'), canvas.width, 68, 0, 0, false);
+      landscape(canvas.getContext('2d'), canvas.width, 68, 0, 0, false, isNight());
     }
   }
   const observer = new ResizeObserver(paint);
   observer.observe(strip);
   observer.observe(hero);
+  addEventListener('drrakoi:theme', paint);
   paint();
   $$('#ticks button').forEach(
     (button, index) =>

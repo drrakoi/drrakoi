@@ -26,13 +26,16 @@ export const PAL = {
   m: '#8c1038',
   w: '#ffffff',
   s: '#eef1ff',
-  S: '#b3bdf0'
+  S: '#b3bdf0',
+  // his colour as text: T on light surfaces, B on dark ones
+  T: '#6532e7',
+  B: '#a788f7'
 };
 export const COLOURS = [
   ['Violet', {}],
-  ['Leaf', { v: '#1f9d5b', d: '#0d6a3b', l: '#5fcf8f', o: '#ffb01f', O: '#d97d00' }],
-  ['Ember', { v: '#ee3f22', d: '#a81f0a', l: '#ff7a5c', o: '#ffb01f', O: '#e07a00', p: '#ffc09c' }],
-  ['Sea', { v: '#1b84e8', d: '#0c559f', l: '#63b3ff', o: '#ff5f8f', O: '#c92f60' }]
+  ['Leaf', { v: '#1f9d5b', d: '#0d6a3b', l: '#5fcf8f', o: '#ffb01f', O: '#d97d00', T: '#1c684f', B: '#45ae77' }],
+  ['Ember', { v: '#ee3f22', d: '#a81f0a', l: '#ff7a5c', o: '#ffb01f', O: '#e07a00', p: '#ffc09c', T: '#ad2e29', B: '#f37560' }],
+  ['Sea', { v: '#1b84e8', d: '#0c559f', l: '#63b3ff', o: '#ff5f8f', O: '#c92f60', T: '#195cb0', B: '#4d9fed' }]
 ];
 /* a tiny canvas made of letters: each cell holds the name of a colour */
 class Grid {
@@ -86,6 +89,18 @@ class Grid {
     const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
     for (let i = 0; i <= n; i++) this.px(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, c);
   }
+  /* light from the upper left: a bright rim on one side of a shape, shade on the other */
+  round() {
+    const o = this.a.slice();
+    for (let y = -this.top; y < this.h - this.top; y++)
+      for (let x = 0; x < this.w; x++) {
+        if (this.get(x, y) !== 'v') continue;
+        const lit = !this.get(x, y - 1) || !this.get(x - 1, y),
+          dark = !this.get(x, y + 1) || !this.get(x + 1, y);
+        if (lit !== dark) o[(y + this.top) * this.w + x] = lit ? 'l' : 'd';
+      }
+    this.a = o;
+  }
   outline(c) {
     const o = this.a.slice();
     for (let y = -this.top; y < this.h - this.top; y++)
@@ -115,28 +130,28 @@ const _g = new Grid(PW, PH, 6),
   _m = new Grid(MW, MH, 2);
 /* His face is the logo, {|..|}: brace horns, bar eyes, dot nostrils. Left half only, the right one mirrors it. */
 const HEAD = [
+  '.....hhhh......',
   '....hhhhhh.....',
-  '...hhhhhhh.....',
-  '...hhhHHH.....o',
-  '...hhhH.......o',
-  '...hhhH.....ooo',
-  '...hhhH.....oOO',
-  '...HHHvvvvvvvvv',
-  '...vvlllllvvvdv',
-  '...vvvvvvvvvvvd',
-  '.vvvvvvvvvvvvvv',
-  'vvvvvvvvvvvvvvv',
+  '...hhhHHHh....o',
+  '...hhH.......oo',
+  '..hhhH.......oy',
+  '..ccHH......ooY',
+  '..hhhHvvvvvvoOO',
+  '..HHHlllllvvvdv',
+  '...vllvvvvvvvvd',
+  '.llvvvvvvvvvvvv',
+  'lvvvvvvvvvvvvvv',
   'vllvvvvvvvvvvvv',
   'dvvvvvvvvvvvvvv',
   '.dddvvvvvvvvvvv',
   '...vvvvvvvvvvvv',
-  '...vvvvllllllll',
+  '...vvvvvlllllll',
   '...vvvlllllllll',
   '...dvvlllllllll',
   '...dvvlllllllll',
-  '...dddbbbbbbbbb',
+  '...ddvbbbbbbbbb',
   '....ddbbbbbbbbb',
-  '......ddbbbbbbb'
+  '.....dddccccccc'
 ];
 const HX = 11; // left edge of the head
 const stamp = (g, rows, x, y) =>
@@ -213,6 +228,11 @@ function drawFlame(g, x, y, t, big) {
 function drawEgg(g, mood, f) {
   const cx = 21.5 + (mood === 'crack' ? [0, 1, 0, -1][f(4, 9)] : [1, 0, -1][f(26, 5)] || 0);
   g.blob(cx, 24, 11, 14.4, (x, y) => ((x - cx) / 11 + (y - 24) / 14 > 0.72 ? 'c' : 'b'), 2.15);
+  for (const [x, y, h] of [
+    [-7, 16, 5],
+    [-6, 14, 2]
+  ])
+    g.box(Math.round(cx + x), y, 1, h, 'w');
   // scales instead of spots
   for (const [x, y] of [
     [-5, 16],
@@ -273,6 +293,7 @@ export function drawPet(ctx, s = {}, pal = PAL) {
   } else if (sleep) {
     /* curled round himself */
     tube(g, [[34, 35], [24, 35.4], [14, 35.4], [7, 34], [4.4, 29], [7, 25]], 3.6, 1.5, 'v'); // prettier-ignore
+    g.round();
     g.box(6, 21, 3, 3, 'o');
     g.box(7, 20, 1, 3, 'y');
   } else {
@@ -287,8 +308,9 @@ export function drawPet(ctx, s = {}, pal = PAL) {
       tail.map(([x, y]) => [x, y + b]),
       3.3,
       1.1,
-      (x, y) => (y > 37 + b ? 'd' : 'v')
+      'v'
     );
+    g.round();
     const [ex, ey] = tail[tail.length - 1].map(Math.round);
     drawFlame(g, ex, ey + b, t, happy || fire);
     /* wings far too small for him; they only open up in the air */
@@ -301,57 +323,87 @@ export function drawPet(ctx, s = {}, pal = PAL) {
             [X(4), 25 + b],
             [X(11), 21 + u + b],
             [X(17.5), 20 + u * 1.4 + b],
-            [X(16), 26 + u + b],
-            [X(12), 26 + u * 0.7 + b],
-            [X(9), 30 + u * 0.4 + b],
+            [X(16.5), 26 + u * 1.2 + b],
+            [X(14), 25 + u + b],
+            [X(13), 29 + u * 0.8 + b],
+            [X(10.5), 28 + u * 0.6 + b],
+            [X(8.5), 32 + u * 0.3 + b],
             [X(4), 31 + b]
           ],
           'o'
         );
         g.line(X(4), 25 + b, X(11), 21 + u + b, 'O');
         g.line(X(11), 21 + u + b, X(17), 20 + u * 1.4 + b, 'O');
+        g.line(X(11), 22 + u + b, X(12.6), 27 + u * 0.8 + b, 'O');
       }
     } else {
-      const u = happy ? f(2, 9) * 2 : f(2, 2);
-      g.poly(
-        [
-          [21, 26 + hop],
-          [15, 22 - u + hop],
-          [10, 22 - u + hop],
-          [12, 26 - u + hop],
-          [12, 29 + hop],
-          [16, 29 + hop],
-          [20, 32 + hop]
-        ],
-        'o'
-      );
-      g.line(20, 26 + hop, 11, 22 - u + hop, 'O');
+      // folded: the near one shows more than the far one
+      const u = (happy ? f(2, 9) * 2 : f(2, 2)) - hop;
+      for (const [m, k] of [
+        [-1, 1],
+        [1, 0.72]
+      ]) {
+        const X = x => cx + m * x * (m < 0 ? 1 : 0.94),
+          Y = y => 28 + (y - 28) * k - u;
+        g.poly(
+          [
+            [X(4), 26 - u],
+            [X(10), Y(21)],
+            [X(16), Y(20)],
+            [X(14.5), Y(25)],
+            [X(12.5), Y(24.5)],
+            [X(12), Y(29)],
+            [X(9.5), Y(28)],
+            [X(8), Y(32)],
+            [X(4), 31 - u]
+          ],
+          'o'
+        );
+        g.line(X(5), 25 - u, X(10), Y(21), 'O');
+        g.line(X(10), Y(21), X(15), Y(20), 'O');
+        g.line(X(10), Y(22), X(11.5), Y(28), 'O');
+      }
     }
     /* upright front with a plated belly */
-    const top = 18 + (landing ? 4 : 0);
+    const top = 18 + (landing ? 4 : 0),
+      wide = landing ? 1.4 : 0,
+      side = (x, y) => (x - cx + (y - 29) * 0.25 > 5.6 ? 'd' : x < cx - 6 ? 'l' : 'v');
+    g.blob(cx, (top + 38) / 2 + hop, 7 + wide, (38 - top) / 2, side, 2.8);
+    // hips, so he sits on his weight
+    g.blob(cx, 33.4 + hop, 8.4 + wide, 4.6, side, 2.4);
     g.blob(
-      cx,
-      (top + 38) / 2 + hop,
-      landing ? 8.6 : 7,
-      (38 - top) / 2,
-      (x, y) => (x - cx + (y - 29) * 0.3 > 5 ? 'd' : 'v'),
-      2.8
+      cx + 0.5,
+      30 + hop,
+      4.6,
+      8,
+      (x, y) => ((y - hop) % 3 === 0 || x > cx + 3.6 ? 'c' : 'b'),
+      2.5,
+      true
     );
-    g.blob(cx + 1, 29 + hop, 4, 8, (x, y) => ((y - hop) % 3 === 0 ? 'c' : 'b'), 3, true);
     for (const m of [0, 1]) {
       const lift = step === (m ? 3 : 1) ? 2 : 0,
         x = 18 + m * 9 + (step === (m ? 2 : 0) ? 1 : 0) + (landing ? (m ? 1 : -1) : 0);
-      g.box(x, 36 + hop - lift, 6, 3, 'v');
+      g.box(x, 35 + hop - lift, 6, 4, 'v');
+      g.box(x + 1, 35 + hop - lift, 4, 1, 'l');
       g.box(x, 38 + hop - lift, 6, 1, 'd');
-      for (const c of [1, 3, 5]) g.px(x + c, 38 + hop - lift, 'h');
+      for (const c of [0, 2, 4]) g.px(x + c + m, 38 + hop - lift, 'h');
     }
     /* little arms */
     for (const m of [-1, 1]) {
       const y = 27 + hop - (happy ? 3 : 0) - (type ? (f(2, 9) ^ (m > 0 ? 1 : 0)) * 2 : 0),
-        x = Math.round(cx + m * (type ? 5 : 6.5)) - 1;
-      g.box(x, y, 3, 3, 'd');
-      g.px(x + 1 + (m > 0 ? 0 : 1), y + 3, 'h');
+        x = Math.round(cx + m * (type ? 5 : 6) - 0.5) - 1;
+      g.box(x - (m < 0 ? 0 : 1), y, 4, 5, 'd');
+      g.box(x, y, 3, 4, 'v');
+      g.box(x, y, 1, 3, 'l');
+      for (const c of [0, 2]) g.px(x + c, y + 4, 'h');
     }
+    // his big head keeps the sun off his chest
+    for (let y = hy + 22; y < hy + 25; y++)
+      for (let x = 12; x < 40; x++) {
+        const c = g.get(x, y);
+        if (c === 'v' || c === 'l') g.px(x, y, 'd');
+        else if (c === 'b') g.px(x, y, 'c');
+      }
   }
   /* head */
   stamp(g, baby ? HEAD.map((r, i) => (i < 3 ? r.replace(/[hH]/g, '.') : r)) : HEAD, HX, hy + 1);
@@ -363,6 +415,13 @@ export function drawPet(ctx, s = {}, pal = PAL) {
     g.box(face + 11, y0 + 19, 1, 2, 'w');
     g.box(face + 18, y0 + 19, 1, 2, 'w');
     g.box(face + 13, y0 + 22, 4, 1, 'p');
+    g.box(face + 11, y0 + 23, 8, 1, 'k');
+  } else if (happy) {
+    g.box(face + 9, y0 + 18, 12, 1, 'k');
+    g.box(face + 10, y0 + 19, 10, 1, 'm');
+    g.box(face + 11, y0 + 20, 8, 1, 'm');
+    g.box(face + 13, y0 + 20, 4, 1, 'p');
+    for (const x of [11, 18]) g.px(face + x, y0 + 19, 'w');
   } else {
     g.box(face + 8, y0 + 19, 14, 1, 'k');
     g.px(face + 7, y0 + 18, 'k');
@@ -377,14 +436,19 @@ export function drawPet(ctx, s = {}, pal = PAL) {
       g.box(x, y + 4, 1, 2, 'k');
       g.box(x + 1, y + 3, 3, 1, 'k');
       g.box(x + 4, y + 4, 1, 2, 'k');
-    } else if (sleep || blink) g.box(x, y + 4, 5, 1, 'k');
-    else {
+      g.box(x + (m ? 2 : -1), y + 7, 4, 1, 'p');
+    } else if (sleep || blink) {
+      g.px(x, y + 4, 'k');
+      g.box(x + 1, y + 5, 3, 1, 'k');
+      g.px(x + 4, y + 4, 'k');
+    } else {
       g.box(x, y, 5, 7, 's');
       g.box(x, y + 5, 5, 2, 'S');
       g.px(x, y, 'v');
       g.px(x + 4, y + 6, 'v');
       const px = x + 1 + (look > 0 || walk || fly ? 1 : look < 0 ? -1 : 0);
       g.box(px, y + (lookY ? 1 : 0), 3, 6, 'k');
+      g.box(px + 1, y + (lookY ? 5 : 4), 2, 1, 'd');
       g.box(px, y + (lookY ? 2 : 1), 1, 2, 'w');
       if (fire) g.line(x - 1, y - (m ? 0 : 1) + 0, x + 5, y - (m ? 1 : 0), 'k');
     }
@@ -392,7 +456,19 @@ export function drawPet(ctx, s = {}, pal = PAL) {
   g.outline('k');
   g.paint(ctx, pal);
 }
-const MINI = ['..hhh..', '..hh...o', '..hH..oo', '..vvvvvv', '..vvvvvv', 'vvvvvvvv', 'dvvvvvvv', '..vvvvvl', '..vvvvll', '..dvvvll', '...dddbb']; // prettier-ignore
+const MINI = [
+  '...hh...',
+  '..hhH...',
+  '..hH...o',
+  '..cH..oy',
+  '..lvvvvv',
+  '.lvvvvvv',
+  'lvvvvvvv',
+  '.dvvvvvl',
+  '..vvvvll',
+  '..dvvvll',
+  '...dddbb'
+];
 /* the logo, one pixel for each of its squares */
 function miniFace(g, x0, y, { blink, open, happy }) {
   MINI.forEach((row, j) =>
@@ -403,17 +479,17 @@ function miniFace(g, x0, y, { blink, open, happy }) {
     })
   );
   for (const x of [x0 + 4, x0 + 10])
-    if (blink) g.box(x - 1, 6 + y, 2, 1, 'k');
+    if (blink) g.box(x - 1, 7 + y, 2, 1, 'k');
     else if (happy) {
-      g.box(x - 1, 5 + y, 2, 1, 'k');
-      g.px(x - 2, 6 + y, 'k');
-      g.px(x + 1, 6 + y, 'k');
+      g.box(x - 1, 6 + y, 2, 1, 'k');
+      g.px(x - 2, 7 + y, 'k');
+      g.px(x + 1, 7 + y, 'k');
     } else {
-      g.box(x - 1, 4 + y, 2, 3, 's');
-      g.box(x, 4 + y, 1, 3, 'k');
+      g.box(x - 1, 5 + y, 2, 3, 's');
+      g.box(x, 5 + y, 1, 3, 'k');
     }
-  g.px(x0 + 6, 8 + y, 'k');
-  g.px(x0 + 9, 8 + y, 'k');
+  g.px(x0 + 6, 9 + y, 'k');
+  g.px(x0 + 8, 9 + y, 'k');
   if (open) {
     g.box(x0 + 5, 10 + y, 5, 2, 'm');
     g.px(x0 + 5, 10 + y, 'w');
@@ -444,6 +520,7 @@ export function drawMini(ctx, s = {}, pal = PAL, ox = 0, oy = 0) {
   );
   /* body, belly, feet */
   g.box(9, duck ? 14 : 10, 9, duck ? 5 : 8, 'v');
+  g.round();
   g.box(13, 12, 4, 6, 'b');
   g.box(13, 14, 4, 1, 'c');
   g.box(9 + (s4 === 0 ? 1 : 0), 17 - (s4 === 1 || air ? 1 : 0), 4, 2, 'd');
@@ -546,13 +623,12 @@ export function drawSerpent(ctx, o, pal = PAL) {
     }
   }
 }
-export function drawBug(c, t, x = 0, y = 0, body = '#ff6a1a', wings) {
+export function drawBug(c, t, x = 0, y = 0, body = '#ff6a1a', wings, k = '#160638') {
   const q = (a, d, w, h, f) => {
       c.fillStyle = f;
       c.fillRect(x + a, y + d, w, h);
     },
-    f = Math.floor(t * 9) % 2,
-    k = '#160638';
+    f = Math.floor(t * 9) % 2;
   if (wings) q(3, Math.floor(t * 16) % 2 ? -3 : -1, 5, 2, '#b9a6ff');
   q(2, 1, 7, 6, k);
   q(1, 2, 9, 4, k);

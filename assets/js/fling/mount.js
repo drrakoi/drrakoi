@@ -2,6 +2,7 @@ import { clamp, reducedMotion } from '../shared/dom.js';
 import { readSetting, saveSetting } from '../shared/storage.js';
 import { PAL, FW, FH, drawFace, drawEmber, drawBug } from '../pet/sprites.js';
 import { SND } from '../sound.js';
+import { bugLines, isNight } from '../shared/theme.js';
 import { LEVELS, W, H, R } from './levels.js';
 import { Fling, STEP, PULL } from './engine.js';
 /* Fling him home. Builds its own little browser inside root, so any page can have one. */
@@ -229,7 +230,7 @@ export function mountFling(root, palette = () => PAL) {
       if (p.w < 30) for (let y = p.y + 8; y < p.y + p.h - 6; y += 8) box(mid[0] - 2, y, 4, 4, P.v);
       else {
         word(p.label, mid[0], p.y + 20, 18, '#160638');
-        cut(p.x + 12, p.y + 36, p.w - 24, 14, P.v);
+        cut(p.x + 12, p.y + 36, p.w - 24, 14, P.T);
         word('Accept all', mid[0], p.y + 43, 12, '#fff');
         word('or hit it very hard', mid[0], p.y + 61, 10, '#665b7d');
       }
@@ -239,7 +240,7 @@ export function mountFling(root, palette = () => PAL) {
       word(p.label, mid[0], mid[1] - 1, 13, dark ? '#9fd2ff' : '#0b5fc2');
       box(p.x + 4, p.y + p.h - 3, p.w - 8, 1, dark ? '#9fd2ff' : '#0b5fc2');
     } else if (p.k === 'toggle') {
-      cut(p.x, p.y, p.w, p.h, g.open ? '#1f9d5b' : '#a79dba');
+      cut(p.x, p.y, p.w, p.h, g.open ? '#1f9d5b' : '#8173a0');
       cut(p.x + (g.open ? p.w - 14 : 2), p.y + 2, 12, p.h - 4, '#fff');
       word(p.label, mid[0], p.y + p.h + 8, 11, dark ? '#fff' : '#160638');
     } else if (p.k === 'gate') {
@@ -302,7 +303,7 @@ export function mountFling(root, palette = () => PAL) {
   }
   function draw() {
     const P = palette(),
-      dark = g.open,
+      dark = g.open || isNight(),
       home = g.state === 'home';
     c.setTransform(k, 0, 0, k, shake ? Math.round(Math.sin(t * 70) * 3 * shake) * k : 0, 0);
     box(-9, 0, W + 18, H, dark ? '#160638' : '#fff');
@@ -313,7 +314,7 @@ export function mountFling(root, palette = () => PAL) {
     g.parts.forEach(p => !p.gone && part(p, dark, P));
     house(...g.data.home, dark, P);
     for (const b of g.bugs)
-      if (!b.eaten) drawBug(c, t, Math.round(b.x) - 6, Math.round(b.y) - 4, '#ff6a1a', true);
+      if (!b.eaten) drawBug(c, t, Math.round(b.x) - 6, Math.round(b.y) - 4, '#ff6a1a', true, dark ? '#cbbcf5' : bugLines());
     if (pull && Math.hypot(...pull) >= 6)
       g.path(...pull).forEach(([x, y], i) => {
         const s = i < 4 ? 3 : 2;
@@ -343,7 +344,7 @@ export function mountFling(root, palette = () => PAL) {
         // show, once, what to do
         const u = calm ? 0.6 : (t * 0.6) % 1;
         box(g.x - 14 - u * 14, g.y - 26 + u * 10, 4, 4, P.o);
-        word('pull his tail', g.x - 26, g.y - 42, 15, P.v, 'left');
+        word('pull his tail', g.x - 26, g.y - 42, 15, dark ? P.B : P.T, 'left');
       }
     } else drawFace(c, { happy: true }, P, g.data.home[0] - 8, g.data.home[1] - 14);
     for (const b of bits) box(b.x, b.y, 2, 2, b.colour);

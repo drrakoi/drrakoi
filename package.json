@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-fallbacks.mjs",
+    "brand": "node scripts/build-logo.mjs && node scripts/build-banner.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check.mjs"
   }

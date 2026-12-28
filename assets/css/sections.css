@@ -77,13 +77,13 @@
   height: 12px;
   margin-bottom: 10px;
   clip-path: inset(0);
-  background: linear-gradient(var(--pet), var(--pet)) 0 0 / var(--f, 0%) 100% no-repeat #e6dff6;
+  background: linear-gradient(var(--tint), var(--tint)) 0 0 / var(--f, 0%) 100% no-repeat var(--track);
 }
 #ticks li.on {
   color: var(--ink);
 }
 .live #grow {
-  height: 260svh;
+  height: 200svh;
 }
 .live #gs {
   position: sticky;
@@ -195,7 +195,7 @@ footer {
   font:
     30px/1 'Jersey 10',
     monospace;
-  color: var(--pet);
+  color: var(--tint);
 }
 .chapter span {
   color: var(--ink);
@@ -223,7 +223,7 @@ footer {
 }
 .byline span {
   margin: 0 8px;
-  color: var(--pet);
+  color: var(--tint);
 }
 #hero h1 {
   font-size: clamp(74px, min(11.5vw, 18svh), 230px);
@@ -232,7 +232,7 @@ footer {
   text-wrap: initial;
 }
 #hero h1 .w:nth-last-child(-n + 3) {
-  color: var(--pet);
+  color: var(--tint);
 }
 .intro .acts {
   margin-top: clamp(18px, 4svh, 38px);
@@ -260,7 +260,7 @@ footer {
   justify-content: space-between;
   gap: 18px;
   padding-block: clamp(12px, 2svh, 22px);
-  background: white;
+  background: var(--paper);
 }
 .trio strong {
   font:
@@ -287,9 +287,9 @@ footer {
     monospace;
 }
 .pet-controls button:is(:hover, :focus-visible) {
-  background: var(--ink);
-  color: white;
-  box-shadow: inset 0 -5px var(--pet);
+  background: var(--solid);
+  color: var(--on-solid);
+  box-shadow: inset 0 -5px var(--solid-hover);
 }
 .pet-controls button:active {
   transform: translateY(4px);
@@ -313,7 +313,7 @@ footer {
   grid-column: 1;
   grid-row: 1;
   width: min(6vw, 84px);
-  color: var(--pet);
+  color: var(--tint);
   filter: drop-shadow(4px 5px var(--lilac));
   transition: transform 0.2s steps(4);
 }
@@ -343,7 +343,7 @@ footer {
 }
 #ticks .on button,
 #ticks button:hover {
-  color: var(--pet);
+  color: var(--tint);
 }
 #run {
   padding-top: clamp(56px, 6vw, 104px);
@@ -481,7 +481,6 @@ footer a {
 .papers {
   display: grid;
   gap: 28px;
-  padding-bottom: 130px;
 }
 #cols {
   display: grid;
@@ -509,7 +508,7 @@ footer a {
 #cols label:has(:checked) {
   background: var(--pale);
   clip-path: var(--cut);
-  color: var(--pet);
+  color: var(--tint);
 }
 #cols input {
   position: absolute;
@@ -542,21 +541,25 @@ footer a {
   border-bottom: 4px solid var(--ink);
   border-radius: 0;
   background: none;
-  color: var(--pet);
+  color: var(--tint);
   font:
     46px/1 'Jersey 10',
     monospace;
   outline: 0;
 }
 .sign input:focus {
-  border-color: var(--pet);
+  border-color: var(--tint);
 }
 .sign input::placeholder {
-  color: #7b7190;
+  color: var(--soft);
   opacity: 1;
 }
 #told {
   min-height: 1.5em;
+}
+/* room for him to stand next to the eggs */
+.papers .ln {
+  margin-top: 96px;
 }
 #cert {
   display: block;
@@ -582,12 +585,12 @@ footer a {
   border-image: repeating-linear-gradient(
       -45deg,
       var(--pet) 0 16px,
-      #fff 16px 32px,
+      var(--sheet) 16px 32px,
       var(--hot) 32px 48px,
-      #fff 48px 64px
+      var(--sheet) 48px 64px
     )
     14;
-  background: #fff;
+  background: var(--sheet);
   font-size: clamp(21px, 2.1vw, 30px);
   font-weight: 500;
   line-height: 1.5;
@@ -606,22 +609,22 @@ footer a {
   width: 9em;
   padding: 0 4px 2px;
   border: 0;
-  border-bottom: 3px dashed #a79dba;
+  border-bottom: 3px dashed var(--dash);
   border-radius: 0;
   background: none;
-  color: var(--pet);
+  color: var(--tint);
   font-weight: 600;
   line-height: 1.35;
   outline: 0;
   resize: none;
 }
 .blank ::placeholder {
-  color: #7b7190;
+  color: var(--soft);
   font-weight: 500;
   opacity: 1;
 }
 .blank :is(input, textarea):focus {
-  border-bottom: 3px solid var(--pet);
+  border-bottom: 3px solid var(--tint);
   background: var(--pale);
 }
 .blank.wide,
@@ -636,7 +639,7 @@ footer a {
   animation: no 0.3s steps(6);
 }
 .blank.bad textarea {
-  border-color: #d6123c;
+  border-color: var(--bad);
 }
 .paper .chips {
   gap: 8px;
@@ -651,10 +654,10 @@ footer a {
   background: var(--pale);
 }
 .paper .chip:hover > span {
-  background: #ffe169;
+  background: var(--yellow);
 }
 .paper .chip :checked + span {
-  background: var(--pet);
+  background: var(--fill);
 }
 .postage {
   position: absolute;
@@ -669,13 +672,13 @@ footer a {
 .postage {
   padding: 14px 12px 8px;
   background: var(--lilac);
-  outline: 5px dotted #fff;
+  outline: 5px dotted var(--sheet);
   outline-offset: -3px;
 }
 .postage b {
   display: block;
   margin-top: 8px;
-  color: var(--pet);
+  color: var(--tint);
   font:
     26px/1 'Jersey 10',
     monospace;
@@ -686,8 +689,8 @@ footer a {
   right: calc(100% - 12px);
   top: 20px;
   padding: 6px 12px;
-  border: 3px solid #16063880;
-  color: #160638a0;
+  border: 3px solid var(--dash);
+  color: var(--soft);
   font:
     26px/1 'Jersey 10',
     monospace;
@@ -719,12 +722,6 @@ footer a {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .papers {
-    padding-bottom: 0;
-  }
-  .adopt + .ln {
-    margin-top: 130px;
-  }
 }
 @media (max-width: 760px) {
   #logo {
@@ -733,6 +730,9 @@ footer a {
   }
   #logo svg {
     height: 25px;
+  }
+  .papers .ln {
+    margin-top: 60px;
   }
   .paper {
     padding: 26px 20px 30px;

@@ -27,9 +27,9 @@ console.log('JavaScript syntax, module imports, and offline asset paths are vali
 
 for (const file of ['404.html', 'offline.html']) {
   const html = await readFile(file, 'utf8');
-  for (const script of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
-    new Script(script[1], { filename: file });
-    if (!script[1].includes(file === '404.html' ? 'function mountFling' : 'function mountGame'))
-      throw new Error(file + ': game was not bundled');
-  }
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
+  for (const script of scripts) new Script(script, { filename: file });
+  const game = file === '404.html' ? 'function mountFling' : 'function mountGame';
+  if (!scripts.some(script => script.includes(game)))
+    throw new Error(file + ': game was not bundled');
 }

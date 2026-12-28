@@ -1,5 +1,5 @@
 /* Keeps the whole site, game included, working without internet. Change VERSION whenever you change a file. */
-const VERSION = 'drrakoi-11';
+const VERSION = 'drrakoi-19';
 const FILES = [
   './',
   'index.html',
@@ -33,10 +33,13 @@ const FILES = [
   'assets/js/shared/dom.js',
   'assets/js/shared/landscape.js',
   'assets/js/shared/storage.js',
+  'assets/js/shared/theme.js',
   'assets/js/sound.js',
   'assets/vendor/ScrollTrigger.min.js',
   'assets/vendor/gsap.min.js',
   'assets/vendor/lenis.min.js',
+  'favicon.ico',
+  'assets/img/icon-64.png',
   'assets/img/icon-512.png',
   'assets/img/icon.svg'
 ];
@@ -72,5 +75,5 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
-  e.respondWith(caches.match(r).then(c => c || fetch(r)));
+  e.respondWith(caches.match(r, { ignoreSearch: true }).then(c => c || fetch(r)));
 });

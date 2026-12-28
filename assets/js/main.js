@@ -1,3 +1,4 @@
+import { mountTheme } from './shared/theme.js';
 import { mountPetActions } from './pet/actions.js';
 import { mountPet } from './pet/controller.js';
 import { mountCustomization } from './pet/customize.js';
@@ -8,6 +9,7 @@ import { mountMotion, mountScenery } from './page/motion.js';
 import { mountRide } from './page/ride.js';
 import { mountScrollbar } from './page/scrollbar.js';
 
+mountTheme();
 const pet = mountPet();
 mountCustomization(pet);
 mountPetActions(pet);

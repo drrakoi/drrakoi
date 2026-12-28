@@ -1,6 +1,7 @@
 import { $, $$, clamp, mix, rand, any, reducedMotion } from '../shared/dom.js';
 import { PW, PH, FEET, PAL, drawPet, drawBug } from './sprites.js';
 import { SND } from '../sound.js';
+import { bugLines } from '../shared/theme.js';
 export function mountPet() {
   const calm = reducedMotion(),
     phone = () => innerWidth <= 760;
@@ -224,7 +225,13 @@ export function mountPet() {
         tx = clamp(f.x, s.a, s.b);
       if (Math.abs(tx - f.x) > 8) pet.dir = tx > f.x ? 1 : -1;
       pet.x = mix(f.x, tx, e);
-      pet.s = mix(f.s, s.s, e);
+      // He is small for the trip: he shrinks as he leaves and only grows once he is nearly there.
+      const small = Math.min(f.s, s.s, 3),
+        size = u => u * u * (3 - 2 * u);
+      pet.s =
+        k < 0.5
+          ? mix(f.s, small, size(clamp(k / 0.22)))
+          : mix(small, s.s, size(clamp((k - 0.72) / 0.28)));
       pet.y = mix(f.y, s.y, e) - Math.sin(k * Math.PI) * 70;
       m = 'fly';
       if (k >= 1) {
@@ -299,7 +306,7 @@ export function mountPet() {
         const y = A ? A.el.getBoundingClientRect().top : pet.y;
         bx.clearRect(0, 0, 13, 9);
         if (bug.dead) {
-          bx.fillStyle = '#160638';
+          bx.fillStyle = bugLines();
           for (let i = 0; i < 6; i++)
             bx.fillRect(
               (i * 5 + Math.floor(bug.dead * 20)) % 13,
@@ -307,7 +314,7 @@ export function mountPet() {
               1,
               1
             );
-        } else drawBug(bx, T);
+        } else drawBug(bx, T, 0, 0, undefined, false, bugLines());
         bc.style.transform = `translate(${bug.d > 0 ? bug.x : bug.x + 13 * u}px,${y - 9 * u}px) scale(${u * bug.d},${u})`;
         if (bug.x < -60 || bug.x > innerWidth + 60) {
           bug = null;
@@ -352,6 +359,8 @@ export function mountPet() {
       pet.y -= Math.sin(progress * Math.PI) * (80 + Math.sin(T * 7) * 12);
     }
     cv.style.visibility = hidden ? 'hidden' : 'visible';
+    // In the air he never gets in the way of a click.
+    cv.style.pointerEvents = pet.fly ? 'none' : '';
     // Position follows the page every frame; the drawing itself is fine at 30 a second.
     if (!hidden && T - drawn > 0.03 && pet.y > -10 && pet.y - PH * pet.s < innerHeight + 10) {
       drawn = T;

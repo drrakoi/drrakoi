@@ -35,8 +35,8 @@ html.rail #rail.held {
   --n: 3px;
   padding: 5px 11px 6px;
   clip-path: var(--cut);
-  background: var(--ink);
-  color: #fff;
+  background: var(--solid);
+  color: var(--on-solid);
   font:
     24px/1 'Jersey 10',
     monospace;
@@ -92,7 +92,7 @@ html.rail #rail.held {
     monospace;
 }
 #tail:hover b {
-  color: var(--pet);
+  color: var(--tint);
 }
 html.rail body {
   padding-right: 0;
@@ -144,8 +144,8 @@ html.rail .g {
   padding: 7px 14px 8px;
   --n: 4px;
   clip-path: var(--cut);
-  background: var(--ink);
-  color: #fff;
+  background: var(--solid);
+  color: var(--on-solid);
   white-space: nowrap;
 }
 .hrt {

@@ -11,12 +11,15 @@ export function mountContact(pet) {
   reach.innerHTML = CONFIG.email
     ? `<a class="link" href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`
     : `<a class="link" href="https://github.com/${esc(CONFIG.github)}">Find me on GitHub</a>`;
+  if (!CONFIG.email) sent.textContent = 'This copies your letter. You choose where to send it.';
   const stamp = () => drawHead($('#stamp').getContext('2d'), pet.palette);
   stamp();
   addEventListener('drrakoi:colour', stamp);
   const fit = () => {
     ta.style.height = 'auto';
-    ta.style.height = Math.min(320, ta.scrollHeight) + 'px';
+    // scrollHeight leaves out the border, and without it a scrollbar appears.
+    const border = ta.offsetHeight - ta.clientHeight;
+    ta.style.height = Math.min(320, ta.scrollHeight + border) + 'px';
   };
   fit();
   form.addEventListener('input', e => {
@@ -63,20 +66,31 @@ export function mountContact(pet) {
     ]
       .filter(Boolean)
       .join('\n\n');
+    let copied = true;
     try {
       await navigator.clipboard.writeText(letter);
-      form.classList.add('sealed');
-      sent.textContent = CONFIG.email
-        ? 'Sealed and copied. Your mail app has a draft.'
-        : 'Sealed and copied. Paste it wherever you want to reach me.';
-      pet.wake();
-      pet.perform('fire', 'sealed!');
-      SND.fire();
-      SND.win();
-      if (CONFIG.email)
-        location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('A letter for you')}&body=${encodeURIComponent(letter)}`;
     } catch {
-      sent.textContent = 'Your browser blocked copying. Select your text and copy it by hand.';
+      copied = false;
     }
+    if (!copied && !CONFIG.email) {
+      sent.textContent = 'Your browser blocked copying. Select your text and copy it by hand.';
+      return;
+    }
+    form.classList.add('sealed');
+    if (!CONFIG.email)
+      sent.textContent = 'Sealed and copied. Paste it wherever you want to reach me.';
+    else if (copied)
+      sent.textContent =
+        'Sealed and copied. Press send in your mail app, or paste it in an email to me.';
+    else
+      sent.textContent =
+        'Sealed. Press send in your mail app. If no draft opened, email me at the address here.';
+    pet.wake();
+    pet.perform('fire', 'sealed!');
+    SND.fire();
+    SND.win();
+    // The draft opens even when copying is blocked, so the letter is never lost.
+    if (CONFIG.email)
+      location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('A letter for you')}&body=${encodeURIComponent(letter)}`;
   };
 }

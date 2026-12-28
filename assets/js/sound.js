@@ -1,4 +1,5 @@
-/* An 8-bit voice. Silent until someone turns it on. */
+import { readSetting, saveSetting } from './shared/storage.js';
+/* An 8-bit voice. Silent until someone turns it on; after that it remembers. */
 export const SND = (() => {
   let ac = null,
     out;
@@ -91,13 +92,13 @@ export const SND = (() => {
       }
       try {
         ac = new (window.AudioContext || webkitAudioContext)();
-        await ac.resume();
         out = ac.createBiquadFilter();
         out.type = 'lowpass';
         out.frequency.value = 5200;
         const g = ac.createGain();
         g.gain.value = 0.55;
         out.connect(g).connect(ac.destination);
+        await ac.resume();
         if (!quiet) api.hi();
       } catch {
         ac = null;
@@ -121,6 +122,13 @@ export const SND = (() => {
       noise(0.2, 0.1);
     },
     fire: () => noise(0.3, 0.15),
+    // two voices a little apart rub into a growl, with breath on top
+    roar: () => {
+      tone(150, 0.6, 0, 0.13, 'sawtooth', 58);
+      tone(157, 0.6, 0, 0.1, 'sawtooth', 55);
+      tone(75, 0.5, 0.05, 0.14, 'square', 40);
+      noise(0.6, 0.1, 40);
+    },
     smash: () => {
       noise(0.18, 0.16, 30);
       tone(140, 0.1, 0, 0.12, 'square', 60);
@@ -144,4 +152,15 @@ export const SND = (() => {
   return api;
 })();
 /* any <button data-sound> on the page becomes the switch */
-document.addEventListener('click', e => e.target.closest?.('[data-sound]') && SND.toggle());
+document.addEventListener('click', async e => {
+  if (e.target.closest?.('[data-sound]')) saveSetting('drrakoi-sound', await SND.toggle());
+});
+/* Browsers only allow sound after a click or a key, so last time's choice comes back with the first one. */
+if (readSetting('drrakoi-sound', false) === true) {
+  const again = e => {
+    for (const type of ['pointerup', 'keydown']) removeEventListener(type, again, true);
+    // the switch itself already does it, and a song may have started the sound
+    if (!SND.on && !e.target.closest?.('[data-sound]')) SND.toggle(true);
+  };
+  for (const type of ['pointerup', 'keydown']) addEventListener(type, again, true);
+}

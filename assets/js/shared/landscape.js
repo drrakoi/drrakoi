@@ -1,16 +1,26 @@
 // All distances are in logical pixels, shared by the page and the runner.
-export function landscape(ctx, width, ground, scroll = 0, day = 0, clouds = true) {
+export function landscape(ctx, width, ground, scroll = 0, day = 0, clouds = true, night) {
   const block = (x, y, w, h, color) => {
     ctx.fillStyle = color;
     ctx.fillRect(Math.floor(x), Math.floor(y), w, h);
   };
-  const [mist, hill, pine, shade] = [
-    ['#eeeaff', '#d6cbff', '#a189fc', '#7854db'],
-    ['#ffe2b6', '#f6bb91', '#be7397', '#804779'],
-    ['#cbecff', '#98d6ec', '#4fa5b7', '#386987'],
-    ['#e4dbff', '#c7afff', '#9773dc', '#6252a1'],
-    ['#ffcebf', '#ffa790', '#bf668c', '#703975']
-  ][day];
+  const [mist, hill, pine, shade] = (
+    night
+      ? [
+          ['#2a1a56', '#38246e', '#5d43a8', '#442e88'],
+          ['#47233f', '#5d2f4b', '#8a4a68', '#653050'],
+          ['#143352', '#1c4666', '#2f7189', '#20526c'],
+          ['#332060', '#432a79', '#6b4fb5', '#4d3690'],
+          ['#512340', '#6c314b', '#9a4d69', '#713553']
+        ]
+      : [
+          ['#eeeaff', '#d6cbff', '#a189fc', '#7854db'],
+          ['#ffe2b6', '#f6bb91', '#be7397', '#804779'],
+          ['#cbecff', '#98d6ec', '#4fa5b7', '#386987'],
+          ['#e4dbff', '#c7afff', '#9773dc', '#6252a1'],
+          ['#ffcebf', '#ffa790', '#bf668c', '#703975']
+        ]
+  )[day];
   // Count clouds from the start of the world, so each keeps its height as it drifts by.
   const drift = Math.floor(scroll * 0.2),
     first = Math.floor(drift / 76);

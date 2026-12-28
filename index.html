@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Drrakoi</title>
+    <title>Kejdi Balla, designer and developer in Tirana | Drrakoi</title>
     <meta
       name="claude:search"
       content="Personal portfolio website of a developer and interface designer in Tirana. A clean white page with giant pixel lettering, where a pixel art dragon named Drrakoi lives: he walks along the lines, follows the pointer, breathes fire at bugs, hatches from an egg as visitors scroll, sits on the form field being typed in and stretches down the scrollbar. Includes a keyboard runner game about surviving the working week and a choir of long-necked dragons that sing the notes you pull them to. Visitors can pet him, recolour him, copy a logo that can be typed and write a message. Also: pixel pet, mascot, interactive developer site."
@@ -13,11 +13,16 @@
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="Drrakoi" />
+    <meta property="og:title" content="Kejdi Balla, designer and developer | Drrakoi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://drrakoi.github.io/drrakoi/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://drrakoi.github.io/drrakoi/" />
     <meta property="og:description" content="I design it, build it and keep the bugs out." />
     <meta property="og:image" content="https://drrakoi.github.io/drrakoi/assets/img/share.png" />
-    <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="assets/img/icon-512.png" />
+    <link rel="icon" href="favicon.ico?v=5" sizes="32x32" />
+    <link rel="icon" href="assets/img/icon-64.png?v=5" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="assets/img/icon-512.png?v=5" />
     <link rel="manifest" href="site.webmanifest" />
     <link
       rel="preload"
@@ -26,28 +31,39 @@
       type="font/woff2"
       crossorigin
     />
+    <script>
+      // before the first paint, so nobody sees a flash of the other theme
+      try {
+        var theme = JSON.parse(localStorage.getItem('drrakoi-theme'));
+      } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light')
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+    </script>
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
     <a class="skip-link" href="#does">Skip to content</a>
     <header class="g">
-      <a href="#top" id="logo" aria-label="Drrakoi, back to the top"
+      <a href="#top" id="logo" aria-label="Drrakoi by Kejdi Balla, back to the top"
         ><svg viewBox="0 0 700 110" aria-hidden="true" shape-rendering="crispEdges">
-          <path
-            class="m"
-            fill="var(--pet)"
-            d="M20 0H50V10H40V30H60V20H70V10H80V20H90V30H110V10H100V0H130V50H150V70H130V100H120V110H30V100H20V70H0V50H20ZM110 40H100V70H110ZM50 40H40V70H50ZM90 80H80V90H90ZM70 80H60V90H70Z"
-          />
+          <g class="m">
+            <path fill="var(--mark)" d="M30 0H60V10H50V20H40V40H110V20H100V10H90V0H120V10H130V50H140V60H150V70H140V80H130V100H120V110H30V100H20V80H10V70H0V60H10V50H20V10H30V0ZM50 50H40V80H50V50ZM110 50H100V80H110V50ZM70 90H60V100H70V90ZM90 90H80V100H90V90Z" />
+            <path fill="var(--crest)" d="M70 20H80V30H90V40H60V30H70V20Z" />
+            <path class="e" fill="var(--mark)" d="M40 50H50V70H40ZM100 50H110V70H100Z" />
+          </g>
           <path
             fill="currentColor"
             d="M240 0H260V110H200V100H190V40H200V30H240ZM590 30H650V40H660V100H650V110H590V100H580V40H590ZM410 30H470V110H410V100H400V40H410ZM490 0H510V60H520V50H530V40H540V30H560V50H550V60H540V80H550V90H560V110H540V100H530V90H520V80H510V110H490ZM280 30H330V50H300V110H280ZM340 30H390V50H360V110H340ZM640 50H600V90H640V50ZM680 30H700V110H680ZM240 90V50H210V90H240ZM450 50H420V90H450V50ZM680 0H700V20H680ZM610 60H630V80H610Z"
           /></svg
-      ></a>
+        ><span class="who">by Kejdi Balla</span></a
+      >
       <nav aria-label="Main">
         <a href="#does" data-for="does grow"><span class="lb">What I do</span></a>
         <a href="#run" data-for="run choir"><span class="lb">Play</span></a>
         <a href="#me" data-for="me"><span class="lb">Adopt</span></a>
         <a class="hi" href="#say" data-for="say">Say hi</a>
+        <button class="sw" type="button" data-theme-switch aria-pressed="false">Dark theme</button>
         <button class="sw" type="button" data-sound aria-pressed="false">Sound</button>
       </nav>
     </header>
@@ -271,6 +287,7 @@
               <button class="link" id="copy" type="button">Copy {|..|}</button>
             </div>
             <p id="told" role="status"></p>
+            <div class="ln" data-p data-s="3,2" data-x="0,1" data-say="pick me!"></div>
           </div>
           <canvas
             id="cert"
@@ -280,7 +297,6 @@
             aria-label="Certificate of adoption"
           ></canvas>
         </div>
-        <div class="ln" data-p data-s="3,2" data-x=".02,.36"></div>
       </section>
       <section id="say">
         <div class="g">
@@ -338,7 +354,7 @@
                   fill="var(--hot)"
                 />
                 <path
-                  d="M20 0H50V10H40V30H60V20H70V10H80V20H90V30H110V10H100V0H130V50H150V70H130V100H120V110H30V100H20V70H0V50H20ZM110 40H100V70H110ZM50 40H40V70H50ZM90 80H80V90H90ZM70 80H60V90H70Z"
+                  d="M30 0H60V10H50V20H40V40H110V20H100V10H90V0H120V10H130V50H140V60H150V70H140V80H130V100H120V110H30V100H20V80H10V70H0V60H10V50H20V10H30V0ZM50 50H40V80H50V50ZM110 50H100V80H110V50ZM70 90H60V100H70V90ZM90 90H80V100H90V90ZM70 20H80V30H90V40H60V30H70V20Z"
                   fill="#fff"
                 />
               </svg>
@@ -346,7 +362,9 @@
             <div class="acts">
               <button class="btn" type="submit"><span class="lb">Seal and copy</span></button
               ><span id="reach"></span>
-              <p id="sent" role="status">This copies your letter. You choose where to send it.</p>
+              <p id="sent" role="status">
+                This copies your letter and opens a draft in your mail app.
+              </p>
             </div>
           </form>
         </div>
@@ -363,7 +381,9 @@
       </section>
     </main>
     <footer class="g">
-      <span>Kejdi Balla, Tirana</span>
+      <span
+        >Kejdi Balla, Tirana <br /><a class="link" href="https://github.com/drrakoi">GitHub</a></span
+      >
       <button id="tail" type="button">
         <canvas width="40" height="90" aria-hidden="true"></canvas
         ><span><b>Pull his tail</b> to go back up</span>

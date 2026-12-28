@@ -31,7 +31,7 @@
   background: none;
 }
 .browser-bar button:hover {
-  color: var(--pet);
+  color: var(--tint);
 }
 .browser-bar svg {
   width: 24px;
@@ -39,7 +39,7 @@
 .address {
   flex: 1;
   padding: 7px 14px 8px;
-  background: #fff;
+  background: var(--sheet);
   color: var(--soft);
   white-space: nowrap;
   overflow: hidden;
@@ -65,7 +65,7 @@
   cursor: grabbing;
 }
 .fling canvas:focus-visible {
-  outline: 4px solid var(--pet);
+  outline: 4px solid var(--tint);
   outline-offset: 0;
 }
 .history h3 {
@@ -93,11 +93,11 @@
   background: var(--pale);
 }
 .history [aria-current='page'] {
-  background: var(--pet);
+  background: var(--fill);
   color: #fff;
 }
 .history [aria-current='page']:hover {
-  background: var(--pet);
+  background: var(--fill);
 }
 [data-tell] {
   min-height: 3em;

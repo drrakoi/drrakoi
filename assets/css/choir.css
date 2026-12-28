@@ -2,7 +2,7 @@
 #choir {
   margin-top: clamp(64px, 8vw, 130px);
   padding-block: clamp(56px, 6vw, 104px);
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
 }
 #choir .chapter {
@@ -44,7 +44,7 @@
   margin-top: 28px;
 }
 #choir .btn {
-  color: var(--ink);
+  color: var(--dark);
 }
 #choir .btn::before {
   background: #ff6a1a;

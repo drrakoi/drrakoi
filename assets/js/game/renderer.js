@@ -1,5 +1,6 @@
 import { landscape } from '../shared/landscape.js';
 import { drawMini, drawBug } from '../pet/sprites.js';
+import { bugLines, isNight } from '../shared/theme.js';
 export class GameRenderer {
   static F = {
     A: '25755',
@@ -73,25 +74,34 @@ export class GameRenderer {
         X.fillStyle = c;
         X.fillRect(R(x), R(y), w, h);
       },
-      S = this.state;
+      S = this.state,
+      dark = isNight(),
+      sky = dark ? this.constructor.NIGHT : this.constructor.SKY,
+      // words and signs that sit on the sky
+      ink = dark ? '#f4efff' : C.k,
+      tint = dark ? C.B : C.T,
+      // lighter than the night sky, so the gaps are easy to see
+      earth = dark ? '#4b378c' : C.k,
+      faint = dark ? '#ffffff30' : '#16063822',
+      red = dark ? '#ff5c78' : '#d6123c';
     X.setTransform(1, 0, 0, 1, 0, 0);
-    box(0, 0, W, H, this.constructor.SKY[Math.max(0, this.day - (this.wipe < 1 ? 1 : 0))]);
+    box(0, 0, W, H, sky[Math.max(0, this.day - (this.wipe < 1 ? 1 : 0))]);
     if (this.wipe < 1)
       for (let y = 0; y < H; y += 6) {
         const w = this.wipe * (W + 60) - ((y * 37) % 60);
-        if (w > 0) box(W - w, y, R(w) + 1, 6, this.constructor.SKY[this.day]);
+        if (w > 0) box(W - w, y, R(w) + 1, 6, sky[this.day]);
       }
     if (this.shake && !this.calm)
       X.translate(R((Math.random() - 0.5) * 4), R((Math.random() - 0.5) * 3));
-    landscape(X, W, G, this.far, this.day);
+    landscape(X, W, G, this.far, this.day, true, dark);
     for (const s of this.seg) {
       const y = G - (s.y || 0);
       if (s.up) {
         box(s.x, y, R(s.w), 5, C.k);
         box(s.x + 1, y + 1, R(s.w) - 2, 2, C.l);
       } else {
-        box(s.x, y, R(s.w), H - y, C.k);
-        box(s.x + 2, y - 0, R(s.w) - 4, 1, C.v);
+        box(s.x, y, R(s.w), H - y, earth);
+        box(s.x + 2, y - 0, R(s.w) - 4, 1, dark ? C.B : C.v);
         this.text(s.s, s.x + 10, y + 8, '#ffffff');
       }
     }
@@ -102,7 +112,7 @@ export class GameRenderer {
         X.save();
         X.translate(x + 13, R(y));
         X.scale(-1, 1);
-        drawBug(X, this.t + o.q, 0, 0, C.o === '#ff6a1a' ? C.o : '#ff6a1a', o.k === 'fly');
+        drawBug(X, this.t + o.q, 0, 0, C.o === '#ff6a1a' ? C.o : '#ff6a1a', o.k === 'fly', bugLines());
         X.restore();
       } else if (o.k === '404') {
         box(x, y, 15, 13, C.k);
@@ -115,7 +125,7 @@ export class GameRenderer {
         if (((this.t * 6) % 2) | 0) box(x + 19, y + 5, 3, 1, '#d6123c');
       } else {
         const j = R(Math.sin(this.t * 5) * 1.5);
-        this.text('{}', x, y + j - 1, C.v, 2);
+        this.text('{}', x, y + j - 1, tint, 2);
       }
     }
     for (const f of this.fl) {
@@ -149,16 +159,18 @@ export class GameRenderer {
         R(p.y) - 20
       );
       if (p.sh) {
-        this.text('{', p.x - 9, p.y - 17, C.v, 3);
-        this.text('}', p.x + 25, p.y - 17, C.v, 3);
+        this.text('{', p.x - 9, p.y - 17, tint, 3);
+        this.text('}', p.x + 25, p.y - 17, tint, 3);
       }
     }
     for (const f of this.fx)
-      f.s ? this.text(f.s, f.x, f.y, C[f.c]) : box(f.x, f.y, f.r, f.r, C[f.c]);
+      f.s
+        ? this.text(f.s, f.x, f.y, { k: ink, v: tint, o: dark ? C.o : '#b33605' }[f.c])
+        : box(f.x, f.y, f.r, f.r, f.c === 'k' ? ink : C[f.c]);
     X.setTransform(1, 0, 0, 1, 0, 0);
     if (S !== 'demo') {
       for (let i = 0; i < this.maxLives; i++) {
-        const c = i < this.lives ? '#d6123c' : '#16063822',
+        const c = i < this.lives ? red : faint,
           x = 8 + i * 11;
         box(x, 9, 3, 3, c);
         box(x + 4, 9, 3, 3, c);
@@ -169,7 +181,7 @@ export class GameRenderer {
       }
       for (let i = 0; i < 5; i++) {
         const h = Math.max(0, Math.min(1, this.heat - i));
-        box(12 + this.maxLives * 11 + i * 7, 9, 5, 7, '#16063818');
+        box(12 + this.maxLives * 11 + i * 7, 9, 5, 7, faint);
         box(
           12 + this.maxLives * 11 + i * 7,
           9 + R((1 - h) * 7),
@@ -179,18 +191,20 @@ export class GameRenderer {
         );
       }
       if (this.combo >= 4)
-        this.text('COMBO X' + Math.min(5, 1 + ((this.combo / 4) | 0)), 8, 22, C.v);
+        this.text('COMBO X' + Math.min(5, 1 + ((this.combo / 4) | 0)), 8, 22, tint);
       const s = String(Math.round(this.score));
-      this.text(s, W - 8 - s.length * 8 + 2, 8, C.k, 2);
+      // keep clear of the dragon in the scrollbar
+      const edge = document.documentElement?.classList?.contains('rail') ? 8 + 44 / this.u : 8;
+      this.text(s, W - edge - s.length * 8 + 2, 8, ink, 2);
       if (W > 280 && !(S === 'play' && this.card > 0))
-        this.text(this.constructor.DAYS[this.day], W / 2, 10, C.k, 1, 1);
+        this.text(this.constructor.DAYS[this.day], W / 2, 10, ink, 1, 1);
     }
     const touch = matchMedia('(pointer:coarse)').matches;
     const mid = (a, b) => {
       const k = Math.max(1, Math.min(3, Math.floor((W - 12) / (a.length * 4)))),
         y = R(H * 0.24),
         rows = [''];
-      this.text(a, W / 2, y, C.k, k, 1);
+      this.text(a, W / 2, y, ink, k, 1);
       for (const w of (b || '').split(' ')) {
         const s = (rows[rows.length - 1] + ' ' + w).trim();
         if (s.length * 4 > W - 16) rows.push(w);
@@ -199,8 +213,8 @@ export class GameRenderer {
       rows.forEach((s, i) => {
         if (!s) return;
         const yy = y + 5 * k + 7 + i * 8;
-        box(W / 2 - s.length * 2 - 3, yy - 2, s.length * 4 + 5, 9, this.constructor.SKY[this.day]);
-        this.text(s, W / 2, yy, C.v, 1, 1);
+        box(W / 2 - s.length * 2 - 3, yy - 2, s.length * 4 + 5, 9, sky[this.day]);
+        this.text(s, W / 2, yy, tint, 1, 1);
       });
     };
     if (S === 'play' && this.card > 0)

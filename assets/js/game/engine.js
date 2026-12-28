@@ -222,6 +222,7 @@ export class BugRun extends GameRenderer {
   ];
   static DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY, 5 PM'];
   static SKY = ['#f9f7ff', '#fff4cf', '#dff2ff', '#ece4ff', '#ffdfd0'];
+  static NIGHT = ['#1b0f3b', '#321830', '#0c2340', '#24144a', '#381732'];
   /* the road ahead: each stretch is one line of advice, with a pattern on it */
   build() {
     const d = this.day,
