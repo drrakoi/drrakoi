@@ -1,26 +1,9 @@
-# Drrakoi
+<a href="https://drrakoi.github.io/drrakoi/"><img src="assets/img/banner.svg" width="100%" alt="I design it. I build it. He eats bugs. A pixel dragon with a burning tail watches a bug walk by."></a>
 
-A static portfolio with a very long pixel dragon and a canvas runner. No runtime packages or build framework. Serve the directory over HTTP; the page uses native JavaScript modules.
+### Hi, I'm Kejdi.
 
-```sh
-python3 -m http.server 8765
-npm run check
-npm test
-npm run build
-```
+I design and build websites and apps in Tirana. The dragon is Drrakoi. He lives on my portfolio, where he is also the scrollbar.
 
-`npm run build` regenerates the standalone `404.html` and `offline.html` from the templates and shared game sources. Run it after changes to game code, sprites, sounds, or styles. Commit those generated pages so GitHub Pages can serve them directly.
+**[Meet him](https://drrakoi.github.io/drrakoi/)** · **[Play his game](https://drrakoi.github.io/drrakoi/#run)** · **[Write me a letter](https://drrakoi.github.io/drrakoi/#say)**
 
-- `assets/js/main.js`: page composition and service worker registration.
-- `assets/js/config.js`: contact details.
-- `assets/js/pet/`: sprite drawing, movement, care actions, and customization.
-- `assets/js/game/`: Survive the week, the runner on the main and offline pages.
-- `assets/js/fling/`: Fling him home, the slingshot game on the 404 page.
-- `assets/js/choir/`: the singing dragons.
-- `assets/js/page/`: contact form, page motion, the long scrollbar and the ride back up.
-- `assets/js/shared/`: DOM helpers and optional local storage.
-- `assets/css/`: original design tokens and separate component, section, pet, game and choir styles.
-- `templates/`: editable source for standalone fallback pages.
-- `tests/`: dependency-free tests. They also play every page of the slingshot game to prove it can be finished.
-
-Keep `sw.js`’s asset list and cache version current when changing assets. The game and saved preferences work without storage permission; persistence is optional. Classic and Chill keep separate high scores, and the slingshot game remembers your fewest flings per page. The contact form copies the letter and opens a draft in the visitor's mail app; it does not send anything itself.
+<sub>This page is also the portfolio's source: [how it works](docs/DEVELOPMENT.md) · [MIT licence](LICENSE)</sub>
