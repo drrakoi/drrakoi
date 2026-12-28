@@ -1,5 +1,5 @@
 /* An 8-bit voice. Silent until someone turns it on. */
-const SND = (() => {
+export const SND = (() => {
   let ac = null,
     out;
   const tone = (f, d = 0.07, w = 0, v = 0.12, type = 'square', to) => {

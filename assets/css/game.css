@@ -1,0 +1,231 @@
+/* game */
+.game canvas {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 46vh, 420px);
+  margin-top: 34px;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+  cursor: crosshair;
+  border-block: 3px solid var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.game canvas:focus-visible {
+  outline: 0;
+  border-color: var(--pet);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 20px;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  align-items: center;
+  font-weight: 550;
+}
+.keys > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+kbd {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 40px;
+  padding: 0 9px 5px;
+  font:
+    26px/1 'Jersey 10',
+    monospace;
+  --n: 3px;
+}
+kbd::before,
+kbd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut);
+  z-index: -2;
+  background: var(--ink);
+}
+kbd::after {
+  inset: 3px 3px 8px;
+  background: #fff;
+  z-index: -1;
+}
+.down kbd,
+kbd.down {
+  transform: translateY(4px);
+}
+.down kbd::after {
+  background: #ffe169;
+}
+.pads {
+  display: none;
+}
+.pads .btn {
+  justify-content: center;
+  touch-action: none;
+  flex: 1;
+}
+@media (pointer: coarse) {
+  .pads {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+  .keys {
+    display: none;
+  }
+  .bar .acts {
+    order: -1;
+  }
+}
+.game-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 420px;
+  margin-left: auto;
+  font:
+    22px/1 'Jersey 10',
+    monospace;
+}
+.game-progress progress {
+  appearance: none;
+  flex: 1;
+  height: 10px;
+  border: 0;
+  background: #39255e;
+  accent-color: var(--pet);
+}
+.game-progress progress::-webkit-progress-bar {
+  background: #39255e;
+}
+.game-progress progress::-webkit-progress-value {
+  background: #ffe169;
+}
+.game-progress progress::-moz-progress-bar {
+  background: #ffe169;
+}
+@media (max-width: 760px) {
+  .arcade-marquee {
+    flex-wrap: wrap;
+  }
+  .game-progress {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .pads {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .pads .btn {
+    padding-inline: 12px;
+    font-size: 16px;
+  }
+  .keys {
+    display: none;
+  }
+  .game .bar > .acts {
+    order: -1;
+  }
+}
+@media (pointer: coarse) {
+  .pads .lb::before,
+  .pads .lb::after {
+    display: none;
+  }
+}
+.arcade-marquee {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  background: var(--ink);
+  color: white;
+  padding-block: 12px;
+  margin-top: 30px;
+  font-size: 15px;
+}
+.modes {
+  display: flex;
+  gap: 4px;
+  border: 0;
+  padding: 4px;
+  background: #39255e;
+  clip-path: var(--cut);
+  margin: 0;
+}
+.modes label {
+  position: relative;
+}
+.modes input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: var(--paw);
+  margin: 0;
+}
+.modes span {
+  display: block;
+  padding: 9px 21px;
+  font:
+    26px/1 'Jersey 10',
+    monospace;
+  clip-path: var(--cut);
+}
+.modes :checked + span {
+  background: #ffe169;
+  color: var(--ink);
+}
+.modes :focus-visible + span,
+.modes label:hover span {
+  box-shadow: inset 0 0 0 3px white;
+}
+.modes :disabled {
+  cursor: default;
+}
+[data-score] {
+  white-space: nowrap;
+  font:
+    26px/1 'Jersey 10',
+    monospace;
+}
+#run canvas {
+  margin-top: 0;
+}
+#run .keys {
+  font-size: 15px;
+  gap: 12px 18px;
+}
+@media (max-width: 760px) {
+  .arcade-marquee {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .modes span {
+    padding-inline: 14px;
+  }
+  [data-hint] {
+    font-size: 12px;
+  }
+  [data-score] {
+    font-size: 20px;
+  }
+}
+[data-score]:empty {
+  display: none;
+}

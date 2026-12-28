@@ -1,0 +1,156 @@
+@font-face {
+  font-family: 'Jersey 10';
+  src: url(../fonts/jersey-10.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url(../fonts/host-grotesk.woff2) format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+/* White page, one ink, square corners cut like pixels. The colour belongs to the pet, and --pet follows his. */
+:root {
+  color-scheme: light;
+  --ink: #160638;
+  --pet: #6a35f2;
+  --hot: #ff6a1a;
+  --lilac: #ddd2ff;
+  --pale: #f1ecff;
+  --soft: #665b7d;
+  --gut: clamp(18px, 3.4vw, 56px);
+  --n: 5px;
+  --cut: polygon(
+    0 var(--n),
+    var(--n) var(--n),
+    var(--n) 0,
+    calc(100% - var(--n)) 0,
+    calc(100% - var(--n)) var(--n),
+    100% var(--n),
+    100% calc(100% - var(--n)),
+    calc(100% - var(--n)) calc(100% - var(--n)),
+    calc(100% - var(--n)) 100%,
+    var(--n) 100%,
+    var(--n) calc(100% - var(--n)),
+    0 calc(100% - var(--n))
+  );
+  --arrow:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-8v2h2v4h2v4h-4v-4h-2v-4h-2v2H4v2H2v2H0z' fill='%23160638'/%3E%3Cpath d='M2 4h2v2h2v2h2v2h2v2h2v2h2v2H8v2H6v2H4v2H2z' fill='%23fff'/%3E%3C/svg%3E")
+      0 0,
+    auto;
+  --paw:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' shape-rendering='crispEdges'%3E%3Cpath d='M8 0h4v10h4V8h4v2h4v2h2v10h-2v4h-2v2H10v-2H8v-2H6v-4H4v-2H2v-4h4v2h2z' fill='%23160638'/%3E%3Cpath d='M9 2h2v12h2v-2h2v2h2v-2h2v2h2v-1h3v9h-2v4H11v-2H9v-3H7v-4h2z' fill='%23fff'/%3E%3C/svg%3E")
+      10 0,
+    pointer;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  cursor: var(--arrow);
+  scrollbar-color: var(--pet) var(--pale);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+::selection {
+  background: var(--pet);
+  color: #fff;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    18px/1.45 'Host Grotesk',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+.big {
+  font-family: 'Jersey 10', 'Courier New', monospace;
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+  line-height: 0.76;
+  letter-spacing: -0.005em;
+}
+h1 {
+  font-size: clamp(74px, 12.3vw, 250px);
+}
+h2 {
+  font-size: clamp(66px, 9.4vw, 190px);
+}
+p {
+  margin: 0;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+label {
+  cursor: var(--paw);
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 4px solid var(--pet);
+  outline-offset: 4px;
+}
+.ln {
+  height: 3px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+.g {
+  padding-inline: var(--gut);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
+.pixel {
+  font-family: 'Jersey 10', monospace;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px;
+  background: var(--ink);
+  color: white;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}

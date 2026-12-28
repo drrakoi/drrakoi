@@ -1,0 +1,438 @@
+/* letters that hop when touched */
+.w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.w i {
+  display: inline-block;
+  font-style: normal;
+}
+.w i.hop {
+  animation: hop 0.42s steps(6);
+}
+@keyframes hop {
+  0%,
+  to {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-0.13em);
+    color: var(--pet);
+  }
+  70% {
+    transform: translateY(0.02em);
+  }
+}
+/* a label that gets held by braces */
+.lb {
+  position: relative;
+  display: inline-block;
+}
+.lb::before,
+.lb::after {
+  position: absolute;
+  top: 50%;
+  font:
+    400 1.35em/1 'Jersey 10',
+    monospace;
+  opacity: 0;
+  transition:
+    transform 0.16s steps(3),
+    opacity 0.01s 0.04s;
+}
+.lb::before {
+  content: '{';
+  right: 100%;
+  transform: translate(8px, -54%);
+}
+.lb::after {
+  content: '}';
+  left: 100%;
+  transform: translate(-8px, -54%);
+}
+:is(a, button, label):hover > .lb::before,
+:is(a, button):focus-visible > .lb::before {
+  opacity: 1;
+  transform: translate(-4px, -54%);
+}
+:is(a, button, label):hover > .lb::after,
+:is(a, button):focus-visible > .lb::after {
+  opacity: 1;
+  transform: translate(4px, -54%);
+}
+/* button: a key cap with real travel */
+.btn {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  color: #fff;
+  padding: 0 34px 8px;
+  min-height: 66px;
+  font-size: 20px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.btn::before,
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut);
+  z-index: -2;
+}
+.btn::before {
+  top: 8px;
+  background: #000;
+  opacity: 0.9;
+}
+.btn::after {
+  z-index: -1;
+  bottom: 8px;
+  background: linear-gradient(var(--pet), var(--pet)) 0 100%/100% 0 no-repeat var(--ink);
+  transition:
+    transform 0.08s steps(2),
+    background-size 0.22s steps(5);
+}
+.btn > .lb {
+  transition: transform 0.08s steps(2);
+}
+.btn:hover::after,
+.btn:focus-visible::after {
+  background-size: 100% 100%;
+}
+.btn:hover::after,
+.btn:hover > .lb {
+  transform: translateY(-3px);
+}
+.btn:active::after,
+.btn:active > .lb,
+.btn.down::after,
+.btn.down > .lb {
+  transform: translateY(7px);
+}
+.btn.alt {
+  color: var(--ink);
+}
+.btn.alt::before {
+  background: var(--ink);
+  top: 0;
+}
+.btn.alt:hover::after,
+.btn.alt:hover > .lb {
+  transform: none;
+}
+.btn.alt:active::before,
+.btn.alt.down::before {
+  top: 7px;
+}
+.btn.alt:active::after,
+.btn.alt:active > .lb,
+.btn.alt.down::after,
+.btn.alt.down > .lb {
+  transform: translateY(7px);
+}
+.btn.alt::after {
+  inset: 3px 3px 11px;
+  background: linear-gradient(#ffe169, #ffe169) 0 100%/100% 0 no-repeat #fff;
+}
+/* link: a row of pixels that starts walking */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  border: 0;
+  padding: 0;
+  background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 9px) 0
+    calc(100% - 8px) / 200% 3px no-repeat;
+  font-size: 19px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.link:hover {
+  color: var(--pet);
+  animation: walk 0.5s steps(6) infinite;
+}
+.link:active {
+  transform: translateY(2px);
+}
+@keyframes walk {
+  to {
+    background-position: -18px calc(100% - 8px);
+  }
+}
+/* switch */
+.sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 44px;
+  font-weight: 600;
+}
+.sw::after {
+  content: '';
+  width: 44px;
+  height: 24px;
+  --n: 3px;
+  clip-path: var(--cut);
+  background: linear-gradient(#fff, #fff) 5px 50%/14px 14px no-repeat #a79dba;
+  transition:
+    background-position 0.14s steps(4),
+    background-color 0.14s steps(2);
+}
+.sw:hover::after {
+  background-color: var(--ink);
+}
+.sw[aria-pressed='true']::after {
+  background-position: 25px 50%;
+  background-color: var(--pet);
+}
+.sw:active::after {
+  transform: scaleY(0.84);
+}
+/* fields */
+.field {
+  position: relative;
+  display: block;
+  padding-top: 15px;
+}
+.field > b {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  top: 2px;
+  padding: 2px 10px 3px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background 0.1s steps(2),
+    transform 0.1s steps(2);
+}
+.box {
+  display: block;
+  padding: 4px;
+  clip-path: var(--cut);
+  background: var(--ink);
+}
+.box > * {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--cut);
+  background: #fff;
+  padding: 22px 18px 16px;
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 500;
+  line-height: 1.35;
+  caret-color: var(--hot);
+  resize: none;
+  cursor: text;
+  outline: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pet) transparent;
+}
+.field:hover .box {
+  background: var(--pet);
+}
+.field:focus-within .box {
+  background: repeating-linear-gradient(45deg, var(--pet) 0 8px, var(--hot) 8px 16px) 0 0/22.6px
+    22.6px;
+  animation: march 0.5s steps(8) infinite;
+}
+@keyframes march {
+  to {
+    background-position: 22.6px 0;
+  }
+}
+.field:focus-within > b {
+  background: var(--pet);
+  transform: translateY(-3px);
+}
+.box ::placeholder {
+  color: #7b7190;
+  opacity: 1;
+}
+.field.bad .box {
+  background: #d6123c;
+  animation: no 0.3s steps(6);
+}
+.field.bad > b {
+  background: #d6123c;
+}
+@keyframes no {
+  25% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+.box input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 99px #fff inset;
+}
+.meter {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  align-items: center;
+  font-size: 16px;
+}
+.meter i {
+  width: 12px;
+  height: 12px;
+  background: #16063826;
+}
+.meter i.on {
+  background: var(--pet);
+}
+.meter span {
+  margin-left: 8px;
+}
+/* chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.chips legend {
+  font-weight: 600;
+  padding: 0 0 12px;
+}
+.chip {
+  position: relative;
+}
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: var(--paw);
+}
+.chip > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 18px 0 14px;
+  font-weight: 600;
+  clip-path: var(--cut);
+  background: #fff;
+  transition:
+    background 0.12s steps(3),
+    color 0.12s steps(3);
+}
+.chip > span::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) 50% 50%/3px 0 no-repeat;
+}
+.chip:hover > span {
+  background: #ffe169;
+}
+.chip:hover > span::before {
+  background-size: 3px 10px;
+  animation: cur 1s steps(2, jump-none) infinite;
+}
+@keyframes cur {
+  0% {
+    background-size: 3px 10px;
+  }
+  to {
+    background-size: 3px 0;
+  }
+}
+.chip :checked + span {
+  background: var(--pet);
+  color: #fff;
+}
+.chip :checked + span::before {
+  border-color: #fff;
+  background: linear-gradient(#fff, #fff) 50% 50%/8px 8px no-repeat;
+  animation: none;
+}
+.chip:active > span {
+  transform: translateY(3px);
+}
+.chip :focus-visible + span {
+  outline: 4px solid var(--ink);
+  clip-path: none;
+}
+/* header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+  background: #fff;
+  transition: transform 0.24s steps(6);
+}
+header.up:not(:focus-within) {
+  transform: translateY(-100%);
+}
+header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 46px);
+}
+header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 600;
+}
+header nav a:active {
+  transform: translateY(2px);
+}
+#logo {
+  display: block;
+}
+#logo svg {
+  height: 33px;
+  display: block;
+  overflow: visible;
+}
+#logo .m {
+  transition: transform 0.12s steps(3);
+  transform-origin: 75px 110px;
+}
+#logo:hover .m {
+  transform: translateY(-16px);
+}
+#logo:active .m {
+  transform: scaleY(0.8);
+}
+#logo .e {
+  transform-origin: 75px 55px;
+}
+#logo:hover .e {
+  animation: bl 0.5s steps(2) 1;
+}
+@keyframes bl {
+  50% {
+    transform: scaleY(0.1);
+  }
+}

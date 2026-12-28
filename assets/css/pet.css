@@ -1,0 +1,111 @@
+/* the scrollbar: he eats his way down the page */
+html.rail {
+  scrollbar-width: none;
+}
+html.rail::-webkit-scrollbar {
+  display: none;
+}
+#rail {
+  display: none;
+}
+html.rail #rail {
+  display: block;
+  position: fixed;
+  z-index: 9;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  touch-action: none;
+  cursor: var(--paw);
+}
+#rail u {
+  position: absolute;
+  inset: 12px 0;
+  background: repeating-linear-gradient(var(--ink) 0 4px, transparent 4px 18px) 50% 0/4px 100%
+    no-repeat;
+  clip-path: inset(var(--p, 0px) 0 0 0);
+  opacity: 0.55;
+  transition: opacity 0.1s;
+}
+#rail:hover u {
+  opacity: 1;
+  background-size: 8px 100%;
+}
+#rail canvas {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  width: 32px;
+  image-rendering: pixelated;
+}
+html.rail body {
+  padding-right: 0;
+}
+html.rail .g {
+  padding-right: calc(var(--gut) + 14px);
+}
+/* pet */
+#pet {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 44px;
+  height: 46px;
+  image-rendering: pixelated;
+  transform-origin: 0 0;
+  cursor: var(--paw);
+  will-change: transform;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+#fire,
+#bug {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  image-rendering: pixelated;
+  transform-origin: 0 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+#bug {
+  pointer-events: auto;
+  cursor: crosshair;
+  z-index: 4;
+}
+#bub {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  font:
+    28px/1 'Jersey 10',
+    monospace;
+  padding: 7px 14px 8px;
+  --n: 4px;
+  clip-path: var(--cut);
+  background: var(--ink);
+  color: #fff;
+  white-space: nowrap;
+}
+.hrt {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  font:
+    34px/1 'Jersey 10',
+    monospace;
+  color: var(--hot);
+  animation: up 1s steps(8) forwards;
+}
+@keyframes up {
+  to {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+}

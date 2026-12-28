@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <!-- This page carries its own styles, fonts and game, so it works at any address and without a connection. -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Page not found</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM1YjJiZTAiLz48cGF0aCBmaWxsPSIjZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxIDIpIiBkPSJNMSAwaDN2MWgtM3pNMTAgMGgzdjFoLTN6TTEgMWgydjFoLTJ6TTExIDFoMnYxaC0yek0xIDJoMnYxaC0yek02IDJoMnYxaC0yek0xMSAyaDJ2MWgtMnpNMSAzaDJ2MWgtMnpNNSAzaDR2MWgtNHpNMTEgM2gydjFoLTJ6TTEgNGgxMnYxaC0xMnpNMSA1aDJ2MWgtMnpNNCA1aDZ2MWgtNnpNMTEgNWgydjFoLTJ6TTAgNmgzdjFoLTN6TTQgNmg2djFoLTZ6TTExIDZoM3YxaC0zek0wIDdoM3YxaC0zek00IDdoNnYxaC02ek0xMSA3aDN2MWgtM3pNMSA4aDEydjFoLTEyek0xIDloNHYxaC00ek02IDloMnYxaC0yek05IDloNHYxaC00ek0xIDEwaDEydjFoLTEyek0yIDExaDEwdjFoLTEweiIvPjwvc3ZnPg=="
+    />
+    <style>
+      {{CSS}}
+    </style>
+  </head>
+  <body class="lost">
+    <header class="g">
+      <a href="/drrakoi/" id="logo" aria-label="Drrakoi, home"
+        ><svg viewBox="0 0 700 110" aria-hidden="true" shape-rendering="crispEdges">
+          <path
+            class="m"
+            fill="var(--pet)"
+            d="M20 0H50V10H40V30H60V20H70V10H80V20H90V30H110V10H100V0H130V50H150V70H130V100H120V110H30V100H20V70H0V50H20ZM110 40H100V70H110ZM50 40H40V70H50ZM90 80H80V90H90ZM70 80H60V90H70Z"
+          />
+          <path
+            fill="currentColor"
+            d="M240 0H260V110H200V100H190V40H200V30H240ZM590 30H650V40H660V100H650V110H590V100H580V40H590ZM410 30H470V110H410V100H400V40H410ZM490 0H510V60H520V50H530V40H540V30H560V50H550V60H540V80H550V90H560V110H540V100H530V90H520V80H510V110H490ZM280 30H330V50H300V110H280ZM340 30H390V50H360V110H340ZM640 50H600V90H640V50ZM680 30H700V110H680ZM240 90V50H210V90H240ZM450 50H420V90H450V50ZM680 0H700V20H680ZM610 60H630V80H610Z"
+          /></svg
+      ></a>
+      <nav><button class="sw" type="button" data-sound aria-pressed="false">Sound</button></nav>
+    </header>
+    <main>
+      <div class="g two">
+        <h1>This page got eaten.</h1>
+        <div style="display: grid; gap: 20px; justify-items: start">
+          <p>Drrakoi is very sorry. Stay for a game, or go back home.</p>
+          <a class="btn alt" href="/drrakoi/"><span class="lb">Take me home</span></a>
+        </div>
+      </div>
+      <section class="game">
+        <canvas
+          tabindex="0"
+          role="application"
+          aria-label="Survive the week, a runner game. Space jumps, S ducks, A and D move, F breathes fire, P pauses."
+          data-p
+          data-game
+        ></canvas>
+        <div class="bar g">
+          <div class="pads">
+            <button class="btn alt" type="button" data-act="left" aria-label="Move left">
+              <span class="lb">←</span></button
+            ><button class="btn alt" type="button" data-act="right" aria-label="Move right">
+              <span class="lb">→</span>
+            </button>
+            <button class="btn alt" type="button" data-act="duck">
+              <span class="lb">Duck</span></button
+            ><button class="btn alt" type="button" data-act="fire">
+              <span class="lb">Fire</span></button
+            ><button class="btn" type="button" data-act="jump"><span class="lb">Jump</span></button>
+          </div>
+          <div class="acts">
+            <button class="btn" type="button" data-start>
+              <span class="lb">Start Monday</span></button
+            ><span data-score role="status"></span>
+          </div>
+          <div class="keys">
+            <span data-act="left"><kbd>A</kbd></span
+            ><span data-act="right"><kbd>D</kbd> move</span
+            ><span data-act="jump"
+              ><kbd>W</kbd><kbd>Space</kbd> jump, again to flap, hold to glide</span
+            ><span data-act="duck"><kbd>S</kbd> duck or dive</span
+            ><span data-act="fire"><kbd>F</kbd> fire</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      /* INLINE_SCRIPT */
+    </script>
+  </body>
+</html>

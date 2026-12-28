@@ -1,15 +1,30 @@
+import { PAL } from '../pet/sprites.js';
+import { SND } from '../sound.js';
+import { GameRenderer } from './renderer.js';
+import { bindGameInput } from './input.js';
 /* Survive the week. A small runner that needs nothing but a canvas, so it also works on the 404 page and offline.
    Jump: Space, W or Up (again in the air to flap, hold to glide). Move: A D or Left Right.
    Duck, or dive from the air: S or Down. Fire: F, X or Enter. Pause: P or Esc. */
-class BugRun {
+export class BugRun extends GameRenderer {
   constructor(canvas, o = {}) {
+    super();
     this.cv = canvas;
     this.x = canvas.getContext('2d');
-    this.o = { pal: () => PAL, onKey() {}, onState() {}, full: false, ...o };
+    this.o = {
+      pal: () => PAL,
+      onKey() {},
+      onState() {},
+      onProgress() {},
+      mode: 'normal',
+      full: false,
+      ...o
+    };
     this.keys = {};
+    this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.mode = this.o.mode;
     this.best = 0;
     try {
-      this.best = +localStorage.getItem('drrakoi-week') || 0;
+      this.best = Math.max(0, Number(localStorage.getItem(this.bestKey)) || 0);
     } catch {}
     this.reset('demo');
     new ResizeObserver(() => this.size()).observe(canvas);
@@ -22,83 +37,53 @@ class BugRun {
       },
       { threshold: [0, 0.35, 0.7] }
     ).observe(canvas);
-    canvas.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      canvas.focus({ preventScroll: true });
-      if (this.state === 'play') e.pointerType === 'mouse' ? this.fire() : this.press('jump');
-      else this.go();
-    });
-    canvas.addEventListener('pointerup', () => this.release('jump'));
-    const map = {
-        ' ': 'jump',
-        ArrowUp: 'jump',
-        w: 'jump',
-        ArrowDown: 'duck',
-        s: 'duck',
-        ArrowLeft: 'left',
-        a: 'left',
-        ArrowRight: 'right',
-        d: 'right',
-        f: 'fire',
-        x: 'fire',
-        Enter: 'fire'
-      },
-      of = e => map[e.key.length === 1 ? e.key.toLowerCase() : e.key];
-    addEventListener('keydown', e => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input,textarea') || !this.seen)
-        return;
-      const a = of(e),
-        mine =
-          document.activeElement === canvas ||
-          (this.o.full && document.activeElement === document.body);
-      if (this.state === 'play') {
-        if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
-          this.pause();
-          return;
-        }
-        if (!a) return;
-        if (e.target.closest?.('a') && e.key === 'Enter') return;
-        e.preventDefault();
-        if (!e.repeat) this.press(a);
-      } else if (
-        ((a === 'jump' && e.key !== 'ArrowUp') || e.key === 'Enter') &&
-        !e.repeat &&
-        (mine || (this.played && document.activeElement === document.body))
-      ) {
-        e.preventDefault();
-        if (this.t - this.endT > 0.7 || this.state !== 'over') this.go();
-      }
-    });
-    addEventListener('keyup', e => {
-      const a = of(e);
-      if (a) this.release(a);
-    });
-    addEventListener('blur', () => {
-      this.keys = {};
-      this.pause(true);
-    });
+    bindGameInput(this);
     let last = performance.now();
     const loop = n => {
       const dt = Math.min(0.04, (n - last) / 1000);
       last = n;
       if (!document.hidden && this.seen) {
-        this.step(dt);
+        if (!(this.calm && this.state === 'demo')) this.step(dt);
         this.draw();
       }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   }
+  get bestKey() {
+    return this.mode === 'chill' ? 'drrakoi-week-chill' : 'drrakoi-week';
+  }
+  setMode(mode) {
+    if (this.state === 'play' || this.state === 'pause') return;
+    this.mode = mode === 'chill' ? 'chill' : 'normal';
+    try {
+      this.best = Math.max(0, Number(localStorage.getItem(this.bestKey)) || 0);
+    } catch {
+      this.best = 0;
+    }
+    this.reset('demo');
+  }
+  clearKeys() {
+    for (const key of Object.keys(this.keys)) this.release(key);
+    this.keys = {};
+  }
   size() {
     const h = this.cv.clientHeight,
       w = this.cv.clientWidth;
     if (!w || !h) return;
-    this.u = Math.max(2, Math.round(h / 118));
-    this.W = Math.ceil(w / this.u);
-    this.H = Math.ceil(h / this.u);
+    this.u = Math.max(2, Math.min(Math.floor(w / 148), Math.round(h / 118)));
+    const W = Math.ceil(w / this.u),
+      H = Math.ceil(h / this.u);
+    if (W === this.W && H === this.H && this.G !== undefined) return;
+    this.W = W;
+    this.H = H;
     this.cv.width = this.W;
     this.cv.height = this.H;
+    const previousGround = this.G;
     this.G = this.H - 21;
+    this.p.y = previousGround === undefined ? this.G : this.p.y + this.G - previousGround;
+    this.p.x = Math.min(this.p.x, this.W * 0.6);
+    if (this.state === 'play') this.pause(true);
   }
   set(s) {
     this.state = s;
@@ -113,18 +98,27 @@ class BugRun {
     this.reset('play');
     SND.hi();
   }
+  /* taps and keys: a jump mashed at the moment of losing must not skip the result */
+  tryGo() {
+    if ((this.state === 'over' || this.state === 'win') && this.t - this.endT < 0.7) return false;
+    this.go();
+    return true;
+  }
   pause(auto) {
     if (this.state === 'play') {
-      this.keys = {};
+      this.clearKeys();
       this.set('pause');
     } else if (this.state === 'pause' && !auto) this.set('play');
   }
   reset(state) {
+    this.clearKeys();
     Object.assign(this, {
       t: 0,
       run: 0,
-      p: { x: 42, y: 0, vy: 0, on: true, air: 0, inv: 0, sh: 0, mouth: 0 },
-      lives: 3,
+      p: { x: 42, y: this.G ?? 0, vy: 0, on: true, air: 0, inv: 0, sh: 0, mouth: 0, jumpBuffer: 0 },
+      lives: this.mode === 'chill' ? 5 : 3,
+      maxLives: this.mode === 'chill' ? 5 : 3,
+      far: 0,
       heat: 3,
       score: 0,
       eaten: 0,
@@ -145,6 +139,7 @@ class BugRun {
     this.end = 240;
     this.n = 0;
     this.set(state);
+    this.o.onProgress(this);
   }
   press(a) {
     if (this.keys[a]) return;
@@ -163,9 +158,10 @@ class BugRun {
       } else if (p.air < 2) {
         p.vy = -142;
         p.air = 2;
+        p.dive = false;
         SND.flap();
         this.puff(p.x + 4, p.y - 6, 'o');
-      }
+      } else p.jumpBuffer = 0.12;
     }
     if (a === 'duck' && !p.on) {
       p.vy = 290;
@@ -225,7 +221,7 @@ class BugRun {
     'TRY IT ON A PHONE'
   ];
   static DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY, 5 PM'];
-  static SKY = ['#ffffff', '#fff4cf', '#dff2ff', '#ece4ff', '#ffdfd0'];
+  static SKY = ['#f9f7ff', '#fff4cf', '#dff2ff', '#ece4ff', '#ffdfd0'];
   /* the road ahead: each stretch is one line of advice, with a pattern on it */
   build() {
     const d = this.day,
@@ -302,8 +298,9 @@ class BugRun {
     this.record = this.total > this.best;
     this.best = Math.max(this.best, this.total);
     try {
-      localStorage.setItem('drrakoi-week', this.best);
+      localStorage.setItem(this.bestKey, this.best);
     } catch {}
+    this.clearKeys();
     this.set(s);
     if (s === 'win') {
       this.th = [];
@@ -311,6 +308,7 @@ class BugRun {
     }
   }
   step(dt) {
+    if (this.state === 'pause') return;
     this.t += dt;
     const S = this.state,
       p = this.p;
@@ -327,6 +325,7 @@ class BugRun {
     const demo = S === 'demo',
       K = this.keys;
     this.run += dt;
+    p.jumpBuffer = Math.max(0, (p.jumpBuffer || 0) - dt);
     if (!demo) {
       const d = Math.min(4, (this.run / 22) | 0);
       if (d !== this.day) {
@@ -341,13 +340,18 @@ class BugRun {
         return;
       }
       this.score += dt * 5;
+      this.heat = Math.min(5, this.heat + dt * 0.12);
+      this.o.onProgress(this);
     }
     this.card = Math.max(0, this.card - dt);
     this.wipe = Math.min(1, this.wipe + dt * 0.8);
     this.shake = Math.max(0, this.shake - dt);
     this.comboT -= dt;
     if (this.comboT < 0) this.combo = 0;
-    const v = demo ? 62 : [74, 84, 95, 107, 120][this.day] + (this.run % 22) * 0.3,
+    const v = demo
+        ? 62
+        : ([74, 84, 95, 107, 120][this.day] + (this.run % 22) * 0.3) *
+          (this.mode === 'chill' ? 0.78 : 1),
       dx = v * dt;
     for (const l of [this.seg, this.th, this.fl]) for (const o of l) o.x -= dx;
     this.end -= dx;
@@ -408,6 +412,13 @@ class BugRun {
       p.dive = false;
     } else if (p.on && !p.air) p.air = 1;
     p.on = on;
+    if (on && p.jumpBuffer > 0) {
+      p.vy = -168;
+      p.on = false;
+      p.air = 1;
+      p.jumpBuffer = 0;
+      SND.hop();
+    }
     p.inv = Math.max(0, p.inv - dt);
     p.mouth = Math.max(0, p.mouth - dt);
     if (p.y > this.H + 26) {
@@ -507,265 +518,4 @@ class BugRun {
     }
     this.puff(o.x + 6, (o.sy ?? this.G) + 4, burnt ? 'o' : 'y', 4);
   }
-  static F = {
-    A: '25755',
-    B: '65656',
-    C: '34443',
-    D: '65556',
-    E: '74647',
-    F: '74644',
-    G: '34553',
-    H: '55755',
-    I: '72227',
-    J: '11152',
-    K: '55655',
-    L: '44447',
-    M: '57755',
-    N: '65555',
-    O: '25552',
-    P: '65644',
-    Q: '25563',
-    R: '65655',
-    S: '34216',
-    T: '72222',
-    U: '55557',
-    V: '55552',
-    W: '55775',
-    X: '55255',
-    Y: '55222',
-    Z: '71247',
-    0: '75557',
-    1: '26227',
-    2: '61247',
-    3: '61216',
-    4: '55711',
-    5: '74616',
-    6: '34757',
-    7: '71122',
-    8: '75757',
-    9: '75716',
-    '.': '00002',
-    ',': '00024',
-    '!': '22202',
-    '+': '02720',
-    '-': '00700',
-    '{': '32623',
-    '}': '62326'
-  };
-  text(s, x, y, c, k = 1, center) {
-    const X = this.x;
-    s = String(s).toUpperCase();
-    if (center) x -= ((s.length * 4 - 1) * k) / 2;
-    X.fillStyle = c;
-    for (const ch of s) {
-      const f = BugRun.F[ch];
-      if (f)
-        for (let j = 0; j < 5; j++)
-          for (let i = 0; i < 3; i++)
-            if ((+f[j] >> (2 - i)) & 1)
-              X.fillRect(Math.round(x + i * k), Math.round(y + j * k), k, k);
-      x += 4 * k;
-    }
-  }
-  draw() {
-    if (!this.W) return;
-    const X = this.x,
-      { W, H, G } = this,
-      C = this.o.pal(),
-      p = this.p,
-      R = Math.round,
-      box = (x, y, w, h, c) => {
-        X.fillStyle = c;
-        X.fillRect(R(x), R(y), w, h);
-      },
-      S = this.state;
-    X.setTransform(1, 0, 0, 1, 0, 0);
-    box(0, 0, W, H, BugRun.SKY[Math.max(0, this.day - (this.wipe < 1 ? 1 : 0))]);
-    if (this.wipe < 1)
-      for (let y = 0; y < H; y += 6) {
-        const w = this.wipe * (W + 60) - ((y * 37) % 60);
-        if (w > 0) box(W - w, y, R(w) + 1, 6, BugRun.SKY[this.day]);
-      }
-    if (this.shake) X.translate(R((Math.random() - 0.5) * 4), R((Math.random() - 0.5) * 3));
-    /* far away, somebody else's code scrolls by */
-    for (let r = 0; r < 7; r++) {
-      const y = 24 + r * 9;
-      for (let i = 0; i < W / 46 + 2; i++) {
-        const w = [20, 34, 12, 28, 16][(i * 3 + r * 2) % 5],
-          span = (Math.ceil(W / 46) + 2) * 46,
-          x =
-            ((((i * 46 + r * 17 - (this.far || 0) * (0.6 + r * 0.08)) % span) + span) % span) - 46;
-        if ((i + r) % 4) box(x, y, w, 2, '#1606380f');
-      }
-    }
-    for (const s of this.seg) {
-      const y = G - (s.y || 0);
-      if (s.up) {
-        box(s.x, y, R(s.w), 5, C.k);
-        box(s.x + 1, y + 1, R(s.w) - 2, 2, C.l);
-      } else {
-        box(s.x, y, R(s.w), H - y, C.k);
-        box(s.x + 2, y - 0, R(s.w) - 4, 1, C.v);
-        this.text(s.s, s.x + 10, y + 8, '#ffffff');
-      }
-    }
-    for (const o of this.th) {
-      const y = o.sy ?? G - o.y - 9,
-        x = R(o.x);
-      if (o.k === 'bug' || o.k === 'fly') {
-        X.save();
-        X.translate(x + 13, R(y));
-        X.scale(-1, 1);
-        drawBug(X, this.t + o.q, 0, 0, C.o === '#ff6a1a' ? C.o : '#ff6a1a', o.k === 'fly');
-        X.restore();
-      } else if (o.k === '404') {
-        box(x, y, 15, 13, C.k);
-        box(x + 1, y + 1, 13, 11, '#ffffff');
-        this.text('404', x + 2, y + 4, '#d6123c');
-      } else if (o.k === 'nan') {
-        box(x + 1, y, 17, 11, '#d6123c');
-        box(x, y + 1, 19, 9, '#d6123c');
-        this.text('NAN', x + 4, y + 3, '#ffffff');
-        if (((this.t * 6) % 2) | 0) box(x + 19, y + 5, 3, 1, '#d6123c');
-      } else {
-        const j = R(Math.sin(this.t * 5) * 1.5);
-        this.text('{}', x, y + j - 1, C.v, 2);
-      }
-    }
-    for (const f of this.fl) {
-      const k = f.t / 0.42,
-        a = 5 + k * 5;
-      box(f.x, f.y - a / 2, 12, R(a), C.o);
-      box(f.x - 6, f.y - a / 3, 9, R(a * 0.66), '#ffb01f');
-      box(f.x - 11, f.y - 1, 7, 3, '#fff3a8');
-    }
-    const duck = this.keys.duck && p.on,
-      dead = S === 'over';
-    if (!(p.inv > 0 && ((this.t * 14) | 0) % 2) || dead) {
-      drawMini(
-        X,
-        {
-          t: this.t,
-          mood:
-            p.mouth > 0
-              ? 'eat'
-              : duck
-                ? 'duck'
-                : p.on
-                  ? S === 'pause' || dead
-                    ? 'stand'
-                    : 'run'
-                  : 'jump',
-          blink: dead || S === 'win'
-        },
-        C,
-        R(p.x),
-        R(p.y) - 20
-      );
-      if (p.sh) {
-        this.text('{', p.x - 9, p.y - 17, C.v, 3);
-        this.text('}', p.x + 25, p.y - 17, C.v, 3);
-      }
-    }
-    for (const f of this.fx)
-      f.s ? this.text(f.s, f.x, f.y, C[f.c]) : box(f.x, f.y, f.r, f.r, C[f.c]);
-    X.setTransform(1, 0, 0, 1, 0, 0);
-    if (S !== 'demo') {
-      for (let i = 0; i < 3; i++) {
-        const c = i < this.lives ? '#d6123c' : '#16063822',
-          x = 8 + i * 11;
-        box(x, 9, 3, 3, c);
-        box(x + 4, 9, 3, 3, c);
-        box(x, 11, 7, 2, c);
-        box(x + 1, 13, 5, 1, c);
-        box(x + 2, 14, 3, 1, c);
-        box(x + 3, 15, 1, 1, c);
-      }
-      for (let i = 0; i < 5; i++) {
-        const h = Math.max(0, Math.min(1, this.heat - i));
-        box(46 + i * 7, 9, 5, 7, '#16063818');
-        box(46 + i * 7, 9 + R((1 - h) * 7), 5, R(h * 7), h >= 1 ? C.o : '#ffb01f');
-      }
-      const s = String(Math.round(this.score));
-      this.text(s, W - 8 - s.length * 8 + 2, 8, C.k, 2);
-      if (W > 200) this.text(BugRun.DAYS[this.day], W / 2, 10, C.k, 1, 1);
-    }
-    const mid = (a, b) => {
-      const k = Math.max(1, Math.min(3, Math.floor((W - 12) / (a.length * 4)))),
-        y = R(H * 0.3),
-        rows = [''];
-      this.text(a, W / 2, y, C.k, k, 1);
-      for (const w of (b || '').split(' ')) {
-        const s = (rows[rows.length - 1] + ' ' + w).trim();
-        if (s.length * 4 > W - 16) rows.push(w);
-        else rows[rows.length - 1] = s;
-      }
-      rows.forEach((s, i) => {
-        if (!s) return;
-        const yy = y + 5 * k + 7 + i * 8;
-        box(W / 2 - s.length * 2 - 3, yy - 2, s.length * 4 + 5, 9, BugRun.SKY[this.day]);
-        this.text(s, W / 2, yy, C.v, 1, 1);
-      });
-    };
-    if (S === 'play' && this.card > 0)
-      mid(
-        BugRun.DAYS[this.day],
-        this.day === 4 ? 'NEVER SHIP ON A FRIDAY' : this.day ? '' : 'MAKE IT TO THE WEEKEND'
-      );
-    if (S === 'pause') mid('PAUSED', 'SPACE TO GO ON');
-    if (S === 'demo' && ((this.t * 1.6) | 0) % 3)
-      mid(
-        'SURVIVE THE WEEK',
-        matchMedia('(pointer:coarse)').matches ? 'TAP TO START' : 'CLICK TO START'
-      );
-    if (dead)
-      mid(
-        this.record ? 'NEW BEST ' + this.total : BugRun.DAYS[this.day].split(',')[0] + ' WON',
-        this.eaten + ' BUGS EATEN. SPACE OR TAP TO TRY AGAIN'
-      );
-    if (S === 'win')
-      mid('WEEKEND!', this.eaten + ' BUGS EATEN. SCORE ' + this.total + '. HE CAN SLEEP NOW');
-  }
-}
-/* wires a .game block: canvas, start button, key caps and touch buttons */
-function mountGame(root, o = {}) {
-  const q = s => root.querySelector(s),
-    start = q('[data-start]'),
-    out = q('[data-score]'),
-    caps = [...root.querySelectorAll('[data-act]')];
-  const g = new BugRun(q('canvas'), {
-    ...o,
-    onKey: (a, on) => caps.forEach(c => c.dataset.act === a && c.classList.toggle('down', on)),
-    onState: (s, g) => {
-      root.dataset.state = s;
-      if (start)
-        start.querySelector('.lb').textContent = {
-          demo: 'Start Monday',
-          play: 'Pause',
-          pause: 'Carry on',
-          over: 'Try again',
-          win: 'One more week'
-        }[s];
-      if (out) out.textContent = g.best ? `Best week: ${g.best}` : '';
-    }
-  });
-  start?.addEventListener('click', () => {
-    g.state === 'play' ? g.pause() : g.go();
-    g.cv.focus({ preventScroll: true });
-  });
-  for (const c of caps) {
-    const a = c.dataset.act;
-    c.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      if (g.state !== 'play') {
-        g.go();
-        return;
-      }
-      g.press(a);
-    });
-    for (const t of ['pointerup', 'pointercancel', 'pointerleave'])
-      c.addEventListener(t, () => g.release(a));
-    c.addEventListener('contextmenu', e => e.preventDefault());
-  }
-  return g;
 }
