@@ -18,35 +18,6 @@ I take on freelance work. [Tell me what you're making](https://drrakoi.github.io
 
 [**tablefold**](https://github.com/drrakoi/tablefold): a React data table with inline editing, filters, nested tables, bulk actions and virtual rows. TypeScript, no dependencies besides React.
 
-## About this repository
-
-This is the source of the portfolio: plain HTML, CSS and JavaScript, with no build step. It includes a small runner game about surviving the working week, which also works offline and on the 404 page.
-
-To run it locally, serve the folder and open the address it prints:
-
-```sh
-npx serve .
-```
-
-| Part                     | File                                           |
-| ------------------------ | ---------------------------------------------- |
-| Page text                | [`index.html`](index.html)                     |
-| Contact details          | [`assets/js/config.js`](assets/js/config.js)   |
-| Colours, type and layout | [`assets/css/style.css`](assets/css/style.css) |
-| The dragon               | [`assets/js/pet.js`](assets/js/pet.js)         |
-| How he moves and reacts  | [`assets/js/main.js`](assets/js/main.js)       |
-| The game                 | [`assets/js/game.js`](assets/js/game.js)       |
-| Sounds                   | [`assets/js/sound.js`](assets/js/sound.js)     |
-| Offline support          | [`sw.js`](sw.js)                               |
-
-<details>
-<summary>Notes for making changes</summary>
-
-- Change `VERSION` in `sw.js` whenever a file changes, so returning visitors get the new one.
-- `404.html` and `offline.html` carry their own copies of the styles, fonts, dragon and game. Changes to those need copying across.
-- The home links in both pages point to `/drrakoi/`, and the share image in `index.html` uses the full address. Update them if the site moves.
-- Format with `npx prettier@3 --write .`
-
 </details>
 
 ## Licence
