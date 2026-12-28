@@ -1,0 +1,61 @@
+/* the choir */
+#choir {
+  margin-top: clamp(64px, 8vw, 130px);
+  padding-block: clamp(56px, 6vw, 104px);
+  background: var(--ink);
+  color: #fff;
+}
+#choir .chapter {
+  color: #ffe169;
+}
+#choir .chapter span {
+  color: #fff;
+}
+.stave {
+  position: relative;
+  height: clamp(340px, 54vh, 520px);
+  margin-top: 36px;
+  overflow: hidden;
+}
+.stave canvas {
+  display: block;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.stave button {
+  position: absolute;
+  top: 0;
+  width: 12%;
+  height: var(--head);
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+  cursor: grab;
+}
+.stave .held {
+  cursor: grabbing;
+}
+.stave button:focus-visible {
+  outline: 3px solid #ffe169;
+  outline-offset: 2px;
+}
+#choir .acts {
+  margin-top: 28px;
+}
+#choir .btn {
+  color: var(--ink);
+}
+#choir .btn::before {
+  background: #ff6a1a;
+}
+#choir .btn::after {
+  background: linear-gradient(#fff, #fff) 0 100%/100% 0 no-repeat #ffe169;
+}
+#choir .link:hover {
+  color: #ffe169;
+}
+#choir .btn:focus-visible,
+#choir .link:focus-visible {
+  outline-color: #ffe169;
+}

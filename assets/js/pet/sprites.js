@@ -1,6 +1,8 @@
 /* Drrakoi. Drawn from simple shapes on a 44 x 46 pixel grid; his feet touch the bottom edge.
    drawPet(ctx, state, palette)   the full pet
    drawMini(ctx, state, palette)  the small one used in the game and the scrollbar, 24 x 22
+   drawFace, drawHead             just the head, small and big
+   drawSerpent, drawEmber         his long body, and the fire at the end of it
    drawBug(ctx, time, x, y)       lunch */
 export const PW = 44,
   PH = 46,
@@ -162,6 +164,52 @@ const tube = (g, path, r0, r1, c) => {
       );
     }
 };
+/* The fire on his tail: three licks that sway, a hot core, and a spark that gets away. */
+const FLAMES = [
+  [
+    '...o...',
+    '..oo...',
+    '..ooo..',
+    '.ooYoo.',
+    '.oYYYo.',
+    'ooYyYoo',
+    'oYyyyYo',
+    '.oYbYo.',
+    '..oyo..'
+  ],
+  [
+    '..o....',
+    '..oo.o.',
+    '.ooooo.',
+    '.oYYoo.',
+    'ooYYYo.',
+    'oYYyYoo',
+    'oYyyyYo',
+    '.oYbYo.',
+    '..oyo..'
+  ],
+  [
+    '....o..',
+    '.o.oo..',
+    '.ooooo.',
+    '.ooYYo.',
+    '.oYYYoo',
+    'ooYyYYo',
+    'oYyyyYo',
+    '.oYbYo.',
+    '..oyo..'
+  ]
+];
+function drawFlame(g, x, y, t, big) {
+  const n = [0, 1, 0, 2][Math.floor(t * 8) % 4],
+    rows = FLAMES[n];
+  rows.forEach((row, j) =>
+    [...row].forEach((c, i) => c !== '.' && g.px(x - 3 + i, y - rows.length + 1 + j, c))
+  );
+  if (big) g.box(x, y - 10, 1, 2, 'o');
+  const rise = Math.floor(t * 6) % 9;
+  if (rise < 5) g.px(x + (n === 2 ? 2 : -1), y - 11 - rise, rise < 3 ? 'Y' : 'o');
+}
 function drawEgg(g, mood, f) {
   const cx = 21.5 + (mood === 'crack' ? [0, 1, 0, -1][f(4, 9)] : [1, 0, -1][f(26, 5)] || 0);
   g.blob(cx, 24, 11, 14.4, (x, y) => ((x - cx) / 11 + (y - 24) / 14 > 0.72 ? 'c' : 'b'), 2.15);
@@ -233,19 +281,16 @@ export function drawPet(ctx, s = {}, pal = PAL) {
       b = hop,
       tail = fly
         ? [[22, 33], [14, 36], [7, 35.6], [4, 32], [6 - w, 27.6]] // prettier-ignore
-        : [[22, 36], [14, 36.6], [7, 35.6], [3.6, 31], [6, 27], [4 - w, 23]]; // prettier-ignore
+        : [[22, 35.6], [15, 36.6], [8, 35.8], [3.6, 32], [5.4, 28], [7, 25], [5.4 - w, 22]]; // prettier-ignore
     tube(
       g,
       tail.map(([x, y]) => [x, y + b]),
-      3.6,
-      1.3,
+      3.3,
+      1.1,
       (x, y) => (y > 37 + b ? 'd' : 'v')
     );
-    const [ex, ey] = tail[tail.length - 1].map(Math.round),
-      flick = f(3, 7) === 1 ? 1 : 0;
-    g.box(ex - 1, ey - 3 + b, 4, 3, 'o');
-    g.box(ex, ey - 5 - flick + b, 2, 3, 'o');
-    g.box(ex, ey - 2 + b, 1, 2, 'y');
+    const [ex, ey] = tail[tail.length - 1].map(Math.round);
+    drawFlame(g, ex, ey + b, t, happy || fire);
     /* wings far too small for him; they only open up in the air */
     if (fly) {
       const u = [-7, -1, 6, -1][f(4, 10)];
@@ -348,6 +393,33 @@ export function drawPet(ctx, s = {}, pal = PAL) {
   g.paint(ctx, pal);
 }
 const MINI = ['..hhh..', '..hh...o', '..hH..oo', '..vvvvvv', '..vvvvvv', 'vvvvvvvv', 'dvvvvvvv', '..vvvvvl', '..vvvvll', '..dvvvll', '...dddbb']; // prettier-ignore
+/* the logo, one pixel for each of its squares */
+function miniFace(g, x0, y, { blink, open, happy }) {
+  MINI.forEach((row, j) =>
+    [...row].forEach((c, i) => {
+      if (c === '.') return;
+      g.px(x0 + i, j + y, c);
+      g.px(x0 + 14 - i, j + y, c);
+    })
+  );
+  for (const x of [x0 + 4, x0 + 10])
+    if (blink) g.box(x - 1, 6 + y, 2, 1, 'k');
+    else if (happy) {
+      g.box(x - 1, 5 + y, 2, 1, 'k');
+      g.px(x - 2, 6 + y, 'k');
+      g.px(x + 1, 6 + y, 'k');
+    } else {
+      g.box(x - 1, 4 + y, 2, 3, 's');
+      g.box(x, 4 + y, 1, 3, 'k');
+    }
+  g.px(x0 + 6, 8 + y, 'k');
+  g.px(x0 + 9, 8 + y, 'k');
+  if (open) {
+    g.box(x0 + 5, 10 + y, 5, 2, 'm');
+    g.px(x0 + 5, 10 + y, 'w');
+    g.px(x0 + 9, 10 + y, 'w');
+  }
+}
 export function drawMini(ctx, s = {}, pal = PAL, ox = 0, oy = 0) {
   const g = _m,
     { t = 0, mood = 'run', blink = false } = s,
@@ -364,8 +436,12 @@ export function drawMini(ctx, s = {}, pal = PAL, ox = 0, oy = 0) {
   const ty = duck ? 15 : 13;
   g.box(4, ty + 1, 7, 3, 'v');
   g.box(2, ty - 1 - wag, 3, 4, 'v');
-  g.box(1, ty - 4 - wag, 3, 3, 'o');
-  g.px(2, ty - 3 - wag, 'y');
+  [
+    ['..o..', '.oo..', '.oYo.', 'oYyYo', '.oyo.'],
+    ['.o...', '.oo..', '.oYoo', 'oYyYo', '.oyo.']
+  ][Math.floor(t * 8) % 2].forEach((row, j) =>
+    [...row].forEach((c, i) => c !== '.' && g.px(i, ty - 6 - wag + j, c))
+  );
   /* body, belly, feet */
   g.box(9, duck ? 14 : 10, 9, duck ? 5 : 8, 'v');
   g.box(13, 12, 4, 6, 'b');
@@ -384,29 +460,91 @@ export function drawMini(ctx, s = {}, pal = PAL, ox = 0, oy = 0) {
       'o'
     );
   }
-  /* the logo, one pixel for each of its squares */
-  MINI.forEach((row, j) =>
-    [...row].forEach((c, i) => {
-      if (c === '.') return;
-      g.px(7 + i, j + y, c);
-      g.px(21 - i, j + y, c);
-    })
-  );
-  for (const x of [11, 17])
-    if (blink) g.box(x - 1, 6 + y, 2, 1, 'k');
-    else {
-      g.box(x - 1, 4 + y, 2, 3, 's');
-      g.box(x, 4 + y, 1, 3, 'k');
-    }
-  g.px(13, 8 + y, 'k');
-  g.px(16, 8 + y, 'k');
-  if (open) {
-    g.box(12, 10 + y, 5, 2, 'm');
-    g.px(12, 10 + y, 'w');
-    g.px(16, 10 + y, 'w');
+  miniFace(g, 7, y, { blink, open });
+  g.outline('k');
+  g.paint(ctx, pal, ox, oy);
+}
+/* Only his head. FACE is the small one, HEAD the big one for stamps and portraits. */
+export const FW = 17,
+  FH = 14;
+const _f = new Grid(FW, FH);
+export function drawFace(ctx, s = {}, pal = PAL, ox = 0, oy = 0) {
+  _f.clear();
+  miniFace(_f, 1, 1, s);
+  _f.outline('k');
+  _f.paint(ctx, pal, ox, oy);
+}
+export const BW = 32,
+  BH = 25;
+const _b = new Grid(BW, BH);
+export function drawHead(ctx, pal = PAL, ox = 0, oy = 0) {
+  const g = _b;
+  g.clear();
+  stamp(g, HEAD, 1, 1);
+  for (const x of [12, 19]) g.box(x, 17, 1, 2, 'k');
+  g.box(9, 20, 14, 1, 'k');
+  g.px(8, 19, 'k');
+  g.px(23, 19, 'k');
+  for (const x of [10, 20]) g.box(x, 21, 2, 1, 'w');
+  for (const x of [7, 20]) {
+    g.box(x, 9, 5, 7, 's');
+    g.box(x, 14, 5, 2, 'S');
+    g.px(x, 9, 'v');
+    g.px(x + 4, 15, 'v');
+    g.box(x + 1, 9, 3, 6, 'k');
+    g.box(x + 1, 10, 1, 2, 'w');
   }
   g.outline('k');
   g.paint(ctx, pal, ox, oy);
+}
+/* the fire on the end of a tail; up is -1 for a tail that hangs down */
+export function drawEmber(ctx, x, y, t, pal = PAL, up = 1) {
+  const rows = FLAMES[[0, 1, 0, 2][Math.floor(t * 8) % 4]];
+  rows.forEach((row, j) =>
+    [...row].forEach((c, i) => {
+      if (c === '.') return;
+      ctx.fillStyle = pal[c];
+      ctx.fillRect(Math.round(x) - 3 + i, Math.round(y) - (rows.length - 1 - j) * up, 1, 1);
+    })
+  );
+}
+/* All the dragon between a tail and a head: a long body that sways, drawn row by row.
+   tail and head are y positions, so he can hang, climb or stand. */
+export function drawSerpent(ctx, o, pal = PAL) {
+  const { x, tail, head, r = 3, wave = 3, t = 0, belly = false, taper = 1, still = 14 } = o,
+    n = Math.abs(Math.round(head) - Math.round(tail)),
+    way = head > tail ? 1 : -1,
+    rows = [];
+  for (let d = 0; d <= n; d++) {
+    const y = Math.round(tail) + d * way,
+      rad = taper ? Math.round(1 + (r - 1) * Math.min(1, d / (r * 9))) : r,
+      sway = wave * Math.min(1, (n - d) / still) * Math.sin(d * 0.14 - t * 3.2);
+    rows.push([Math.round(x + sway), y, rad, d]);
+  }
+  ctx.fillStyle = pal.k;
+  for (const [cx, y, w] of rows) ctx.fillRect(cx - w - 1, y, w * 2 + 3, 1);
+  for (const [cx, y, w, d] of rows) {
+    // fins down his back
+    if (!belly && w > 1 && d % 11 < 4) {
+      ctx.fillStyle = pal.k;
+      ctx.fillRect(cx - w - 3, y, 3, 1);
+      if (d % 11 > 0 && d % 11 < 3) {
+        ctx.fillStyle = pal.o;
+        ctx.fillRect(cx - w - 2, y, 2, 1);
+      }
+    }
+    ctx.fillStyle = pal.v;
+    ctx.fillRect(cx - w, y, w * 2 + 1, 1);
+    ctx.fillStyle = pal.d;
+    ctx.fillRect(cx + w, y, 1, 1);
+    if (belly) {
+      ctx.fillStyle = d % 3 ? pal.b : pal.c;
+      ctx.fillRect(cx - 1, y, 3, 1);
+    } else if (w > 1) {
+      ctx.fillStyle = pal.l;
+      ctx.fillRect(cx - w, y, 1, 1);
+    }
+  }
 }
 export function drawBug(c, t, x = 0, y = 0, body = '#ff6a1a', wings) {
   const q = (a, d, w, h, f) => {

@@ -55,6 +55,7 @@ export function mountPet() {
     typing = 0,
     lastStep = 0,
     drawn = -1,
+    away = false,
     game = null,
     trick = null;
   const spot = p => {
@@ -344,7 +345,7 @@ export function mountPet() {
             ? 0
             : 1
           : clamp(Math.round((mx - mid) / (innerWidth * 0.12)), -1, 1) * flip,
-      hidden = A?.game && !pet.fly;
+      hidden = away || (A?.game && !pet.fly);
     // Only the Fly button lifts him off his line. The last frame of a normal flight must not.
     if (m === 'fly' && trick && !pet.fly && !flew && !A?.grow && !calm) {
       const progress = clamp((T - trick.start) / 2.4);
@@ -361,7 +362,8 @@ export function mountPet() {
       );
     }
     cv.style.transform = `translate(${Math.round(flip < 0 ? pet.x + PW * pet.s : pet.x)}px,${Math.round(pet.y - FEET * pet.s)}px) scale(${pet.s * flip},${pet.s})`;
-    if (T > sayT) bub.style.opacity = 0;
+    // no talking from off the screen
+    if (away || T > sayT || pet.y < 40 || pet.y - PH * pet.s > innerHeight) bub.style.opacity = 0;
     const bw = bub.offsetWidth;
     bub.style.transform = `translate(${Math.round(clamp(mid - bw / 2, 8, innerWidth - bw - 8))}px,${Math.round(Math.max(8, pet.y - (m === 'sleep' ? 34 : 43) * pet.s - 46))}px)`;
   }
@@ -409,6 +411,11 @@ export function mountPet() {
     },
     set game(value) {
       game = value;
+    },
+    /* while the long version of him is on screen */
+    set away(value) {
+      away = value;
+      if (value) bub.style.opacity = 0;
     },
     set progress(value) {
       growP = value;

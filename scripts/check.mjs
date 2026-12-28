@@ -29,6 +29,7 @@ for (const file of ['404.html', 'offline.html']) {
   const html = await readFile(file, 'utf8');
   for (const script of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     new Script(script[1], { filename: file });
-    if (!script[1].includes('function mountGame')) throw new Error(file + ': game was not bundled');
+    if (!script[1].includes(file === '404.html' ? 'function mountFling' : 'function mountGame'))
+      throw new Error(file + ': game was not bundled');
   }
 }

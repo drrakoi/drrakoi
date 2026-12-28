@@ -40,7 +40,7 @@ export class BugRun extends GameRenderer {
     bindGameInput(this);
     let last = performance.now();
     const loop = n => {
-      const dt = Math.min(0.04, (n - last) / 1000);
+      const dt = Math.max(0, Math.min(0.04, (n - last) / 1000));
       last = n;
       if (!document.hidden && this.seen) {
         if (!(this.calm && this.state === 'demo')) this.step(dt);

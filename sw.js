@@ -1,5 +1,5 @@
 /* Keeps the whole site, game included, working without internet. Change VERSION whenever you change a file. */
-const VERSION = 'drrakoi-7';
+const VERSION = 'drrakoi-11';
 const FILES = [
   './',
   'index.html',
@@ -9,12 +9,14 @@ const FILES = [
   'assets/css/base.css',
   'assets/css/components.css',
   'assets/css/game.css',
+  'assets/css/choir.css',
   'assets/css/pet.css',
   'assets/css/sections.css',
   'assets/css/style.css',
   'assets/fonts/host-grotesk.woff2',
   'assets/fonts/jersey-10.woff2',
   'assets/js/config.js',
+  'assets/js/choir/mount.js',
   'assets/js/game/engine.js',
   'assets/js/game/input.js',
   'assets/js/game/mount.js',
@@ -22,6 +24,7 @@ const FILES = [
   'assets/js/main.js',
   'assets/js/page/contact.js',
   'assets/js/page/motion.js',
+  'assets/js/page/ride.js',
   'assets/js/page/scrollbar.js',
   'assets/js/pet/actions.js',
   'assets/js/pet/controller.js',

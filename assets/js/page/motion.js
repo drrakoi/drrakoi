@@ -61,6 +61,23 @@ export function mountMotion(pet) {
     passive: true
   });
 
+  /* ---------- where you are ---------- */
+  const places = $$('header nav [data-for]');
+  if (places.length) {
+    const spy = new IntersectionObserver(
+      entries => {
+        for (const e of entries)
+          if (e.isIntersecting)
+            for (const a of places)
+              a.dataset.for.split(' ').includes(e.target.id)
+                ? a.setAttribute('aria-current', 'true')
+                : a.removeAttribute('aria-current');
+      },
+      { rootMargin: '-45% 0px -54% 0px' }
+    );
+    for (const s of $$('main > section')) spy.observe(s);
+  }
+
   /* ---------- scroll ---------- */
   let ly = scrollY;
   addEventListener(

@@ -1,4 +1,4 @@
-/* the scrollbar: he eats his way down the page */
+/* the scrollbar: he gets longer the further you read */
 html.rail {
   scrollbar-width: none;
 }
@@ -11,39 +11,94 @@ html.rail::-webkit-scrollbar {
 html.rail #rail {
   display: block;
   position: fixed;
-  z-index: 9;
+  z-index: 30;
   right: 0;
   top: 0;
   bottom: 0;
-  width: 34px;
+  width: 44px;
   touch-action: none;
-  cursor: var(--paw);
+  cursor: grab;
 }
-#rail u {
-  position: absolute;
-  inset: 12px 0;
-  background: repeating-linear-gradient(var(--ink) 0 4px, transparent 4px 18px) 50% 0/4px 100%
-    no-repeat;
-  clip-path: inset(var(--p, 0px) 0 0 0);
-  opacity: 0.55;
-  transition: opacity 0.1s;
-}
-#rail:hover u {
-  opacity: 1;
-  background-size: 8px 100%;
+html.rail #rail.held {
+  cursor: grabbing;
 }
 #rail canvas {
   position: absolute;
-  left: 1px;
-  top: 0;
-  width: 32px;
+  inset: 0;
+  width: 44px;
   image-rendering: pixelated;
+}
+#rail b {
+  position: absolute;
+  right: 48px;
+  top: 0;
+  --n: 3px;
+  padding: 5px 11px 6px;
+  clip-path: var(--cut);
+  background: var(--ink);
+  color: #fff;
+  font:
+    24px/1 'Jersey 10',
+    monospace;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+#rail.near b {
+  opacity: 1;
+}
+/* the way back up */
+#ride {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  top: 0;
+  height: 100vh;
+  image-rendering: pixelated;
+  transform: translateX(-50%);
+  pointer-events: none;
+  visibility: hidden;
+}
+#tail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 124px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#tail:active {
+  cursor: grabbing;
+}
+#tail canvas {
+  width: 120px;
+  height: 270px;
+  margin: 0 -26px -200px -30px;
+  align-self: flex-start;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+#tail b {
+  display: block;
+  font:
+    34px/0.9 'Jersey 10',
+    monospace;
+}
+#tail:hover b {
+  color: var(--pet);
 }
 html.rail body {
   padding-right: 0;
 }
 html.rail .g {
-  padding-right: calc(var(--gut) + 14px);
+  padding-right: calc(var(--gut) + 20px);
 }
 /* pet */
 #pet {

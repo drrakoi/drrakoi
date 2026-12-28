@@ -34,12 +34,56 @@ export const SND = (() => {
     s.connect(g).connect(out);
     s.start();
   };
+  /* a sung "ah": a buzzy tone pushed through the two resonances of an open mouth */
+  const sing = (f, d = 0.4, w = 0) => {
+    if (!ac) return;
+    const t = ac.currentTime + w,
+      o = ac.createOscillator(),
+      wob = ac.createOscillator(),
+      depth = ac.createGain(),
+      g = ac.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(f * 0.97, t);
+    o.frequency.linearRampToValueAtTime(f, t + 0.05);
+    wob.frequency.value = 5.6;
+    depth.gain.setValueAtTime(0, t);
+    depth.gain.linearRampToValueAtTime(f * 0.012, t + d);
+    wob.connect(depth).connect(o.frequency);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.5, t + 0.03);
+    g.gain.setValueAtTime(0.5, t + d * 0.6);
+    g.gain.linearRampToValueAtTime(0, t + d);
+    for (const [at, q, v] of [
+      [760, 5, 0.9],
+      [1180, 7, 0.55],
+      [f, 1.2, 0.5]
+    ]) {
+      const b = ac.createBiquadFilter(),
+        a = ac.createGain();
+      b.type = 'bandpass';
+      b.frequency.value = at;
+      b.Q.value = q;
+      a.gain.value = v;
+      o.connect(b).connect(a).connect(g);
+    }
+    g.connect(out);
+    for (const n of [o, wob]) {
+      n.start(t);
+      n.stop(t + d + 0.02);
+    }
+  };
   const run = (a, d, v) => a.forEach((f, i) => tone(f, d, i * d, v));
   const api = {
     get on() {
       return !!ac;
     },
-    async toggle() {
+    get now() {
+      return ac ? ac.currentTime : 0;
+    },
+    sing,
+    stomp: (w = 0) => tone(150, 0.13, w, 0.3, 'triangle', 42),
+    tap: (w = 0) => tone(2400, 0.02, w, 0.03),
+    async toggle(quiet) {
       if (ac) {
         ac.close();
         ac = null;
@@ -54,7 +98,7 @@ export const SND = (() => {
         const g = ac.createGain();
         g.gain.value = 0.55;
         out.connect(g).connect(ac.destination);
-        api.hi();
+        if (!quiet) api.hi();
       } catch {
         ac = null;
       }
@@ -68,6 +112,9 @@ export const SND = (() => {
       tone(660 * k, 0.045);
       tone(990 * k, 0.08, 0.045);
     },
+    stretch: k => tone(120 + k * 260, 0.03, 0, 0.05, 'triangle'),
+    fling: () => tone(300, 0.2, 0, 0.12, 'square', 900),
+    bonk: v => tone(90 + v * 140, 0.06, 0, 0.05 + v * 0.08, 'triangle', 60),
     step: () => tone(110, 0.02, 0, 0.045),
     hit: () => {
       tone(220, 0.28, 0, 0.14, 'sawtooth', 55);
@@ -88,13 +135,13 @@ export const SND = (() => {
     tick: () => tone(880, 0.018, 0, 0.035),
     press: () => tone(196, 0.05, 0, 0.09, 'square', 130)
   };
+  const press = api.toggle;
+  api.toggle = async quiet => {
+    const on = await press(quiet);
+    for (const b of document.querySelectorAll('[data-sound]')) b.setAttribute('aria-pressed', on);
+    return on;
+  };
   return api;
 })();
 /* any <button data-sound> on the page becomes the switch */
-document.addEventListener('click', async e => {
-  const b = e.target.closest?.('[data-sound]');
-  if (b) {
-    const on = await SND.toggle();
-    b.setAttribute('aria-pressed', on);
-  }
-});
+document.addEventListener('click', e => e.target.closest?.('[data-sound]') && SND.toggle());
